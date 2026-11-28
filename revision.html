@@ -523,7 +523,7 @@
 
                 let mediaSection = '';
                 if (item.image) {
-                    mediaSection += `<img src="${item.image}" alt="صورة توضيحية" class="card-image">`;
+                    mediaSection += `<img src="${item.image}" alt="صورة توضيحية" class="card-image" loading="lazy" onerror="this.remove()">`;
                 }
                 if (item.passage) {
                     mediaSection += `<div class="card-passage">${item.passage.replace(/\n/g, '<br>')}</div>`;
@@ -537,7 +537,7 @@
                     const englishQuestion = item.q || item.q_eng || "";
                     const englishAnswer = item.a || item.a_eng || "";
                     const arabicAnswer = item.a_ar || "";
-                    questionSection = `<div class="question-eng eng-text">${englishQuestion} ${optionsHtml}</div><div class="question-ar ar-text">${item.q_ar}</div>`;
+                    questionSection = `${mediaSection}<div class="question-eng eng-text">${englishQuestion} ${optionsHtml}</div><div class="question-ar ar-text">${item.q_ar}</div>`;
                     answerSection = `<div class="answer-eng eng-text ${answerColorClass} ${borderClass}"><i class="fas ${iconClass}"></i> Answer: <br> ${englishAnswer}</div>${arabicAnswer ? `<div class="answer-ar ar-text">${arabicAnswer}</div>` : ''}`;
                 } else {
                     questionSection = `
