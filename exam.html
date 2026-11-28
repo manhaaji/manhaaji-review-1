@@ -736,7 +736,7 @@
                 html += `
                 <div class="question-card ${skipClass}" id="card_${index}" data-q-type="${q.type}">
                     <div class="q-header"><span class="q-num">سؤال ${index + 1}</span><span class="q-points">${q.points} ${q.points === 1 ? 'درجة' : 'درجتان'}</span></div>
-                    <div class="q-text">${questionText}</div>
+                    ${q.image ? `<img src="${q.image}" alt="" style="display:block;max-width:100%;max-height:260px;margin:0 auto 15px;border-radius:12px" onerror="this.remove()">` : ''}<div class="q-text">${questionText}</div>
                     ${inputHtml}
                     <button type="button" class="btn-skip" onclick="skipQuestion(${index})"><i class="fas fa-question-circle"></i> لا أعلم</button>
                 </div>`;
