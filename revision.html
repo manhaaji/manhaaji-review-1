@@ -1,0 +1,617 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المراجعات النهائية | منصة منهجي</title>
+    <meta name="description" content="ملخصات شاملة ومراجعات نهائية لجميع المواد الدراسية">
+    <link rel="icon" type="image/png" href="images/logo.webp">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { 
+            --primary: #0056b3; --secondary: #00a8cc; --accent: #ff6b6b; 
+            --dark: #2c3e50; --light: #f4f7f6; --white: #ffffff; 
+            --success: #28a745; --danger: #dc3545; --text-muted: #7f8c8d;
+            --gradient: linear-gradient(135deg, #0056b3, #00a8cc);
+        }
+        body { font-family: 'Cairo', sans-serif; background-color: var(--light); margin: 0; padding: 0; color: var(--dark); }
+        .eng-text { font-family: 'Poppins', sans-serif; direction: ltr; text-align: left; }
+        .ar-text { font-family: 'Cairo', sans-serif; direction: rtl; text-align: right; }
+        
+        /* ---------------- الهيدر الثابت الموحد ---------------- */
+        header { background: var(--white); padding: 12px 5%; box-shadow: 0 4px 10px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; }
+        .logo-area { display: flex; align-items: center; gap: 12px; cursor: pointer; text-decoration: none; }
+        
+        /* حجم اللوجو الجديد */
+        .custom-logo { width: 85px; height: 85px; object-fit: contain; margin-left: 5px; }
+        
+        .logo-text h1 { font-family: 'Poppins', sans-serif; font-size: 1.5rem; color: var(--primary); margin: 0;}
+        .logo-text p { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; margin: 0;}
+        .header-btn { background: var(--light); color: var(--primary); border: 1px solid var(--secondary); padding: 8px 15px; border-radius: 20px; font-weight: 600; cursor: pointer; transition: 0.3s; font-family: 'Cairo'; font-size: 0.9rem;}
+        .header-btn:hover { background: var(--primary); color: var(--white); }
+        
+        /* Global Smart Back Button */
+        .global-back-btn {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--secondary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            margin-left: 15px;
+            padding: 0;
+            order: -1;
+        }
+        .global-back-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0,86,179,0.2);
+        }
+        .global-back-btn:active {
+            transform: scale(0.95);
+        }
+        @media (max-width: 768px) {
+            .global-back-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 1rem;
+                margin-left: 10px;
+            }
+        }
+        
+        .container { max-width: 1300px; margin: 30px auto; padding: 0 20px; min-height: 60vh;}
+        
+        .lesson-title-area { background: var(--gradient); color: var(--white); padding: 25px 30px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 8px 15px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .lesson-title-area h2 { font-size: 1.8rem; margin: 0 0 10px 0; }
+        .lesson-title-area p { font-size: 1rem; margin: 0; opacity: 0.9; background: rgba(0,0,0,0.15); padding: 8px 15px; border-radius: 8px; display: inline-block; }
+        
+        .nav-controls { display: flex; gap: 10px; }
+        .nav-controls button { background-color: rgba(255, 255, 255, 0.2); color: white; border: 1px solid rgba(255,255,255,0.4); padding: 8px 20px; border-radius: 8px; cursor: pointer; font-family: 'Cairo', sans-serif; font-size: 1rem; font-weight: 700; transition: 0.3s; display: flex; align-items: center; gap: 8px; }
+        .nav-controls button:hover:not(:disabled) { background-color: var(--white); color: var(--primary); transform: translateY(-2px); }
+        .nav-controls button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        .chapter-container { display: none; animation: fadeIn 0.4s ease; }
+        .chapter-container.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 25px; }
+        .tab-btn { background-color: var(--white); border: 2px solid var(--secondary); color: var(--secondary); padding: 8px 20px; font-size: 1rem; font-weight: 600; border-radius: 25px; cursor: pointer; transition: all 0.3s ease; font-family: 'Cairo', sans-serif; }
+        .tab-btn:hover, .tab-btn.active { background-color: var(--secondary); color: var(--white); box-shadow: 0 4px 10px rgba(0, 168, 204, 0.3); }
+        
+        .section-content { display: none; }
+        .section-content.active { display: block; }
+        
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: start; }
+        .card { background: var(--white); border-radius: 12px; padding: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); border-top: 4px solid var(--secondary); transition: transform 0.3s ease, box-shadow 0.3s ease; position: relative; display: flex; flex-direction: column; }
+        .card:hover { transform: translateY(-7px); box-shadow: 0 12px 25px rgba(0,0,0,0.12); }
+        .q-number { position: absolute; top: -15px; left: 20px; background: var(--accent); color: var(--white); padding: 5px 15px; border-radius: 20px; font-weight: 700; font-family: 'Poppins', sans-serif; font-size: 0.9rem; box-shadow: 0 2px 5px rgba(255, 107, 107, 0.4); }
+        
+        .card-passage { background: #fffcf2; padding: 15px; border-radius: 8px; border-right: 4px solid #f1c40f; margin-bottom: 15px; font-weight: 700; color: #d35400; line-height: 1.8; text-align: center; font-size: 1.1rem; }
+        .card-image { width: 100%; border-radius: 8px; margin-bottom: 15px; border: 2px solid #eee; object-fit: cover; max-height: 200px;}
+        
+        .question-eng { font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-top: 15px; margin-bottom: 8px; }
+        .question-ar { font-size: 1rem; color: var(--text-muted); margin-bottom: 15px; border-right: 3px solid var(--secondary); padding-right: 10px; }
+        
+        .toggle-btn { background: transparent; color: var(--primary); border: 2px solid var(--primary); padding: 8px; border-radius: 8px; cursor: pointer; font-size: 0.95rem; font-family: 'Cairo', sans-serif; font-weight: 600; transition: 0.3s; text-align: center; width: 100%; margin-top: auto; }
+        .toggle-btn:hover { background: var(--primary); color: var(--white); }
+        
+        .answer-container { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.5s ease, opacity 0.5s ease, margin-top 0.3s ease; }
+        .answer-container.show { max-height: 800px; opacity: 1; margin-top: 15px; }
+        .answer-eng { font-size: 1.05rem; font-weight: 600; padding: 12px; border-radius: 8px; background-color: #f8f9fa; border-left: 4px solid var(--success); margin-bottom: 10px; }
+        .answer-ar { font-size: 1rem; font-weight: 600; color: var(--dark); margin-bottom: 10px; }
+        .explanation { font-size: 0.95rem; line-height: 1.6; color: #444; background: #e9f7ef; padding: 12px; border-radius: 8px; border-right: 3px solid var(--success); }
+        
+        .text-success { color: var(--success) !important; }
+        .text-danger { color: var(--danger) !important; }
+        .border-danger { border-left-color: var(--danger) !important; }
+        
+        #loader { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.9); z-index: 3000; justify-content: center; align-items: center; flex-direction: column; }
+        .spinner { width: 60px; height: 60px; border: 6px solid var(--light); border-top: 6px solid var(--primary); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 15px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        footer { background: var(--dark); color: var(--white); text-align: center; padding: 20px; font-size: 1rem; margin-top: 40px;}
+
+        @media (max-width: 768px) {
+            .lesson-title-area { flex-direction: column; text-align: center; }
+            .nav-controls { width: 100%; justify-content: center; }
+        }
+
+        /* Flawless Matching UI V3 */
+        /* Force 2 columns on PC, 1 on Mobile */
+        .questions-grid-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; }
+        @media (max-width: 900px) { .questions-grid-container { grid-template-columns: 1fr; } }
+
+        .match-wrapper { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 4px solid var(--primary); display: flex; flex-direction: column; }
+        .match-container { position: relative; display: flex; justify-content: space-between; gap: 50px; margin: 20px 0; min-height: 200px; flex-grow: 1; }
+        .match-svg-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        .match-col { display: flex; flex-direction: column; gap: 15px; width: 45%; z-index: 2; }
+        .match-box { border: 2px solid #e0e0e0; padding: 10px 15px; border-radius: 8px; display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 0.95rem; background: #fff; z-index: 2; position: relative; transition: 0.3s; min-height: 50px; }
+        .match-badge { background: #eef5fc; color: var(--primary); min-width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 6px; font-weight: 900; font-size: 0.9rem; flex-shrink: 0; }
+
+        /* 1.5s duration for line drawing */
+        .match-line { stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: drawMatchLine 1.5s forwards ease-in-out; }
+        @keyframes drawMatchLine { to { stroke-dashoffset: 0; } }
+
+        .match-exp { margin-top: 15px; background: #e8f5e9; border-right: 5px solid #28a745; padding: 15px; border-radius: 8px; color: #155724; font-size: 0.95rem; font-weight: bold; display: none; animation: fadeIn 0.5s forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .show-answer-btn { width: 100%; background: #fff; color: var(--primary); border: 2px solid var(--primary); padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: auto; font-size: 1rem; }
+        .show-answer-btn:hover { background: var(--primary); color: #fff; }
+
+        /* Global Smart Back Button - Appended Safely */
+        .global-back-btn {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--secondary);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            padding: 0;
+        }
+        .global-back-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: scale(1.05);
+        }
+        /* Zero-Impact Floating Back Button */
+        header {
+            position: relative !important;
+            padding-right: 55px !important; /* Creates safe space for the absolute button without squishing flex items */
+        }
+        .global-back-btn {
+            position: absolute !important;
+            right: 15px; /* RTL right side */
+            top: 50%;
+            transform: translateY(-50%);
+            background: #fff;
+            color: var(--primary, #0056b3);
+            border: 2px solid var(--primary, #0056b3);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            transition: 0.3s;
+            padding: 0;
+        }
+        .global-back-btn:hover {
+            background: var(--primary, #0056b3);
+            color: #fff;
+        }
+        @media (max-width: 768px) {
+            .global-back-btn { right: 10px; width: 32px; height: 32px; font-size: 0.9rem; }
+            header { padding-right: 45px !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader"><div class="spinner"></div><h2 style="font-family: 'Cairo'; color: var(--primary); margin-top: 10px;">جاري تحضير المراجعة...</h2></div>
+
+    <header>
+        <button id="globalBackBtn" class="global-back-btn" onclick="handleGlobalBack()" title="رجوع">
+            <i class="fas fa-arrow-right"></i>
+        </button>
+        <a href="index.html" class="logo-area">
+            <img src="images/logo.webp" alt="شعار منهجي" class="custom-logo">
+            <div class="logo-text">
+                <h1>Manhaaji</h1>
+                <p>طريقك لفهم المنهج وإتقان العلم</p>
+            </div>
+        </a>
+        <button class="header-btn" onclick="window.location.href='index.html'"><i class="fas fa-home"></i> العودة للرئيسية</button>
+    </header>
+
+    <div class="container" id="main-content" style="display: none;">
+        <div class="lesson-title-area">
+            <div style="text-align: right;" class="ar-text">
+                <h2 id="chapterTitle"><i class="fas fa-book-open"></i> جاري التحميل...</h2>
+                <p id="pageSubtitle">المراجعة الذكية</p>
+            </div>
+            <div class="nav-controls">
+                <button id="prevBtn" onclick="changeChapter(-1)"><i class="fas fa-chevron-right"></i> السابق</button>
+                <button id="nextBtn" onclick="changeChapter(1)">التالي <i class="fas fa-chevron-left"></i></button>
+            </div>
+        </div>
+
+        <div id="chapters-wrapper"></div>
+    </div>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2026 منصة منهجي (Manhaaji.com) | تصميم وتطوير مازن خالد</p>
+    </footer>
+
+    <script>
+        /**
+         * Smart Back Button Handler
+         * Intelligently navigates back using browser history with fallback to index.html
+         * Prevents PWA from closing on mobile back gestures
+         */
+        function handleGlobalBack() {
+            // Attempt to go back in browser history
+            if (window.history.length > 1) {
+                const referrer = document.referrer;
+                if (referrer.includes('index.html') || (referrer.includes('/') && !referrer.includes('exam.html') && !referrer.includes('lesson.html') && !referrer.includes('revision.html'))) {
+                    window.history.back();
+                    return;
+                }
+            }
+            // Fallback: Return to index.html to prevent PWA exit
+            window.location.href = 'index.html';
+        }
+
+        /**
+         * Prevent accidental PWA exit on mobile back swipe
+         * Intercept popstate events to keep user in app
+         */
+        window.addEventListener('popstate', function(event) {
+            // Prevent going back out of the app
+            window.history.pushState(null, '', window.location.href);
+        });
+
+        // Initialize history state on page load
+        window.addEventListener('load', function() {
+            window.history.pushState(null, '', window.location.href);
+        });
+
+        let chaptersData = [];
+        let chaptersTitles = {};
+        let currentChapter = 1;
+        let totalChapters = 1;
+        
+        const defaultTabs = [
+            { key: 'definitions', label: 'Definitions' },
+            { key: 'tf', label: 'True/False' },
+            { key: 'mcq', label: 'MCQ' },
+            { key: 'complete', label: 'Complete' },
+            { key: 'list', label: 'List' }
+        ];
+        let currentTabs = defaultTabs;
+
+        /* Formatter for explanation text with letter points */
+        window.formatExplanation = function(expText) {
+            if (!expText) return '';
+            let formatted = expText
+                // Replace Arabic comma before letter points with line breaks
+                .replace(/،\s*([أ-ي]\.)\s*/g, '<br><br><span style="color: var(--primary); font-weight: 800; font-size: 1.1rem;">$1</span> ')
+                // Highlight the first letter point if it exists
+                .replace(/^([أ-ي]\.)/g, '<span style="color: var(--primary); font-weight: 800; font-size: 1.1rem;">$1</span>');
+            return formatted;
+        };
+
+        window.drawMatchLines = function(btn, containerId, answersStr) {
+            const container = document.getElementById(containerId);
+            if(!container) return;
+            const svg = container.querySelector('.match-svg-layer');
+            const matchExp = container.parentElement.querySelector('.match-exp');
+            
+            // Check if lines are already drawn
+            const isShowing = matchExp.style.display === 'block';
+            
+            if(isShowing) {
+                // Hide: Clear lines and hide explanation
+                svg.innerHTML = '';
+                matchExp.style.display = 'none';
+                btn.innerHTML = 'عرض الإجابة <i class="fa-solid fa-eye"></i>';
+                btn.style.display = 'block';
+                return;
+            }
+            
+            // Show: Draw lines and display explanation
+            svg.innerHTML = '';
+            const answers = JSON.parse(decodeURIComponent(answersStr));
+            const colors = ['#0056b3', '#00a8cc', '#28a745', '#6610f2'];
+            let colorIdx = 0;
+            const cRect = container.getBoundingClientRect();
+
+            for (const [qId, aId] of Object.entries(answers)) {
+                const boxQ = container.querySelector(`.question-item[data-id="${qId}"]`);
+                const boxA = container.querySelector(`.answer-item[data-id="${aId}"]`);
+                
+                if(boxQ && boxA) {
+                    const color = colors[colorIdx % colors.length];
+                    boxQ.style.borderColor = color; boxA.style.borderColor = color;
+                    boxQ.style.backgroundColor = color + '1a'; boxA.style.backgroundColor = color + '1a';
+                    boxQ.querySelector('.match-badge').style.backgroundColor = color; boxQ.querySelector('.match-badge').style.color = '#fff';
+                    boxA.querySelector('.match-badge').style.backgroundColor = color; boxA.querySelector('.match-badge').style.color = '#fff';
+                    
+                    const rectQ = boxQ.getBoundingClientRect();
+                    const rectA = boxA.getBoundingClientRect();
+                    
+                    const isQLeft = rectQ.left < rectA.left;
+                    
+                    let startX, startY, endX, endY;
+                    if (isQLeft) {
+                        // Question is on the left, draw from its right edge to answer's left edge
+                        startX = rectQ.right - cRect.left;
+                        endX = rectA.left - cRect.left;
+                    } else {
+                        // Question is on the right, draw from its left edge to answer's right edge
+                        startX = rectQ.left - cRect.left;
+                        endX = rectA.right - cRect.left;
+                    }
+                    
+                    startY = rectQ.top + (rectQ.height / 2) - cRect.top;
+                    endY = rectA.top + (rectA.height / 2) - cRect.top;
+
+                    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    line.setAttribute('x1', startX); line.setAttribute('y1', startY);
+                    line.setAttribute('x2', endX); line.setAttribute('y2', endY);
+                    line.setAttribute('stroke', color);
+                    line.classList.add('match-line');
+                    
+                    line.style.animationDelay = `${colorIdx * 1.0}s`;
+                    svg.appendChild(line);
+                    
+                    colorIdx++;
+                }
+            }
+            btn.innerHTML = 'إخفاء الإجابة <i class="fa-solid fa-chevron-up"></i>';
+            matchExp.style.display = 'block';
+        };
+
+        window.onload = function() {
+            document.getElementById('loader').style.display = 'flex';
+            const urlParams = new URLSearchParams(window.location.search);
+            const subject = urlParams.get('subject'); 
+            const requestedCh = parseInt(urlParams.get('ch'));
+
+            if (!subject) {
+                alert("خطأ: لم يتم تحديد المادة!");
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Security: Validate subject parameter to prevent XSS via script injection
+            const subjectValidationRegex = /^[a-zA-Z0-9_/]+$/;
+            if (!subjectValidationRegex.test(subject)) {
+                window.location.href = '404.html';
+                return;
+            }
+
+            const script = document.createElement('script');
+            script.src = `data/${subject}.js`;
+            
+            script.onload = function() {
+                if (window.revisionData && window.revisionData.chapters) {
+                    chaptersData = window.revisionData.chapters;
+                    chaptersTitles = window.revisionData.chaptersTitles;
+                    totalChapters = chaptersData.length - 1; 
+                    
+                    if(window.revisionData.tabs) {
+                        currentTabs = window.revisionData.tabs;
+                    }
+                    
+                    document.getElementById('pageSubtitle').innerText = window.revisionData.pageTitle;
+
+                    if(requestedCh && requestedCh >= 1 && requestedCh <= totalChapters) {
+                        currentChapter = requestedCh;
+                    }
+
+                    buildAllChapters(subject);
+                    document.getElementById('loader').style.display = 'none';
+                    document.getElementById('main-content').style.display = 'block';
+                    showChapter(currentChapter);
+                } else {
+                    alert("خطأ في قراءة بيانات المراجعة.");
+                }
+            };
+            script.onerror = function() { 
+                alert("عفواً، بيانات هذه المادة غير متوفرة حالياً."); 
+                window.location.href = 'index.html';
+            };
+            document.head.appendChild(script);
+        };
+
+        function buildAllChapters(subject) {
+            const container = document.getElementById('chapters-wrapper');
+            let html = '';
+
+            for(let i = 1; i <= totalChapters; i++) {
+                const ch = chaptersData[i];
+                if(!ch) continue;
+
+                let tabsButtonsHtml = '';
+                let tabsContentHtml = '';
+
+                currentTabs.forEach((tab, index) => {
+                    const isActive = index === 0 ? 'active' : '';
+                    tabsButtonsHtml += `<button class="tab-btn ${isActive}" onclick="switchTab('${tab.key}-${i}', this, ${i})">${tab.label}</button>`;
+                    
+                    tabsContentHtml += `<div id="${tab.key}-${i}" class="section-content ${isActive}"><div class="cards-grid">${buildCards(ch[tab.key], tab.key, subject)}</div></div>`;
+                });
+
+                html += `
+                <div id="chapter-${i}" class="chapter-container">
+                    <div class="tabs">${tabsButtonsHtml}</div>
+                    ${tabsContentHtml}
+                </div>`;
+            }
+            container.innerHTML = html;
+        }
+
+        function buildCards(dataArray, type, subject) {
+            if(!dataArray || dataArray.length === 0) return `<h3 style="text-align:center; width:100%; color:#777; margin-top: 40px;">عفواً، جاري إضافة تدريبات هذا القسم.</h3>`;
+            
+            let html = '';
+            dataArray.forEach((item, index) => {
+                
+                // Check if this is a matching question
+                if(type === 'matching' || item.type === 'matching' || (item.colA && item.colB && (item.answers || item.answer))) {
+                    const isEnglish = /[a-zA-Z]/.test(item.q || item.q_eng || item.q_ar || "");
+                    const dir = isEnglish ? 'ltr' : 'rtl';
+                    
+                    // 1. CLEAN THE TITLE: Remove anything after the first '(' to hide the ugly raw array text.
+                    let rawTitle = item.q_ar || item.q || item.q_eng || "صل الكلمة بما يناسبها:";
+                    let cleanTitle = rawTitle.split('(')[0].trim();
+                    
+                    // 2. AUTO-GENERATE TEXT ANSWER: Convert {"أ":"3", "ب":"1"} into "(أ مع 3 ، ب مع 1)"
+                    let textAnswerStr = Object.entries(item.answers || item.answer || {})
+                        .map(([k, v]) => `${k} مع ${v}`)
+                        .join(' ، ');
+
+                    let colA_HTML = '';
+                    if(item.colA) {
+                        item.colA.forEach(matchItem => {
+                            colA_HTML += `<div class="match-box left-item question-item" data-id="${matchItem.id}"><div class="match-badge">${matchItem.id}</div> <span>${matchItem.text}</span></div>`;
+                        });
+                    }
+
+                    let colB_HTML = '';
+                    if(item.colB) {
+                        item.colB.forEach(matchItem => {
+                            colB_HTML += `<div class="match-box right-item answer-item" data-id="${matchItem.id}"><div class="match-badge">${matchItem.id}</div> <span>${matchItem.text}</span></div>`;
+                        });
+                    }
+
+                    const uniqueId = 'match-' + Math.random().toString(36).substr(2, 9);
+                    const answersJson = encodeURIComponent(JSON.stringify(item.answers || item.answer));
+                    const formattedExp = formatExplanation(item.exp);
+
+                   html += `
+    <div class="match-wrapper" dir="${dir}">
+        <h4 style="color: var(--primary); font-weight: bold; margin-bottom: 15px; font-size: 1.1rem; text-align: center;">
+            <span style="background: var(--primary); color: white; padding: 2px 10px; border-radius: 5px; margin-left: 8px;">${index + 1}</span> 
+            ${cleanTitle}
+        </h4>
+        <div class="match-container" id="${uniqueId}">
+            <svg class="match-svg-layer"></svg>
+            <div class="match-col">${colA_HTML}</div>
+            <div class="match-col">${colB_HTML}</div>
+        </div>
+        <button class="show-answer-btn" onclick="drawMatchLines(this, '${uniqueId}', '${answersJson}')">عرض الإجابة <i class="fa-solid fa-eye"></i></button>
+        <div class="match-exp" style="line-height: 1.8; padding: 18px; background: #e9f7ef; margin-top: 15px; border-radius: 8px;">
+            <div style="margin-bottom: 15px; color: var(--primary); border-bottom: 1px dashed #ccc; padding-bottom: 12px;">
+                <strong style="font-size: 1.05rem;">الإجابة:</strong> (${textAnswerStr})
+            </div>
+            <div style="color: #155724; font-size: 0.98rem;">💡 <strong>الشرح:</strong> <div style="margin-top: 10px; line-height: 1.8;">${formattedExp}</div></div>
+        </div>
+    </div>`;
+                    return;
+                }
+                
+                let optionsHtml = '';
+                if (item.options) {
+                    optionsHtml = '<div style="margin-top:15px; font-weight:600; line-height:1.8; font-size: 1.05rem; color: var(--primary); text-align: right; direction: rtl;">' + item.options.map(o => `<div style="background:#f4f8fb; padding:8px 15px; border-radius:8px; margin-bottom:8px; border:1px solid #e0e0e0;">${o}</div>`).join('') + '</div>';
+                }
+
+                let answerColorClass = 'text-success';
+                let borderClass = '';
+                let iconClass = 'fa-check';
+                if(type === 'tf') {
+                    answerColorClass = item.isCorrect ? 'text-success' : 'text-danger';
+                    borderClass = item.isCorrect ? '' : 'border-danger';
+                    iconClass = item.isCorrect ? 'fa-check' : 'fa-times';
+                }
+
+                let mediaSection = '';
+                if (item.image) {
+                    mediaSection += `<img src="${item.image}" alt="صورة توضيحية" class="card-image">`;
+                }
+                if (item.passage) {
+                    mediaSection += `<div class="card-passage">${item.passage.replace(/\n/g, '<br>')}</div>`;
+                }
+
+                let questionSection = '';
+                let answerSection = '';
+                const formattedExp = formatExplanation(item.exp);
+
+                if (subject.includes('nursing') || subject.includes('english')) {
+                    const englishQuestion = item.q || item.q_eng || "";
+                    const englishAnswer = item.a || item.a_eng || "";
+                    const arabicAnswer = item.a_ar || "";
+                    questionSection = `<div class="question-eng eng-text">${englishQuestion} ${optionsHtml}</div><div class="question-ar ar-text">${item.q_ar}</div>`;
+                    answerSection = `<div class="answer-eng eng-text ${answerColorClass} ${borderClass}"><i class="fas ${iconClass}"></i> Answer: <br> ${englishAnswer}</div>${arabicAnswer ? `<div class="answer-ar ar-text">${arabicAnswer}</div>` : ''}`;
+                } else {
+                    questionSection = `
+                        ${mediaSection}
+                        <div class="question-ar ar-text" style="font-size: 1.25rem; border: none; padding: 0; color: var(--primary); font-weight: 800; text-align: center; margin-bottom: 15px; line-height: 1.6;">
+                            ${item.q_ar}
+                        </div>
+                        ${optionsHtml}
+                    `;
+                    answerSection = `
+                        <div class="answer-ar ar-text ${answerColorClass}" style="font-size: 1.2rem; text-align: center; border-right: 4px solid; padding-right: 15px; ${borderClass}; margin-top: 10px;">
+                            <i class="fas ${iconClass}"></i> الإجابة: ${item.a_ar}
+                        </div>
+                    `;
+                }
+
+                html += `
+                <div class="card">
+                    <span class="q-number">${index + 1}</span>
+                    ${questionSection}
+                    <button class="toggle-btn ar-text" onclick="toggleAnswer(this)">إظهار الإجابة <i class="fas fa-chevron-down"></i></button>
+                    <div class="answer-container">
+                        ${answerSection}
+                        ${item.exp ? `<div class="explanation ar-text" style="margin-top: 15px; line-height: 1.8; padding: 15px;"><i class="fas fa-lightbulb"></i> <strong>الشرح:</strong> <div style="margin-top: 10px; line-height: 1.8;">${formattedExp}</div></div>` : ''}
+                    </div>
+                </div>`;
+            });
+            return `<div class="questions-grid-container">${html}</div>`;
+        }
+
+        function toggleAnswer(btn) {
+            const answerDiv = btn.nextElementSibling;
+            if (answerDiv.classList.contains('show')) {
+                answerDiv.classList.remove('show');
+                btn.innerHTML = 'إظهار الإجابة <i class="fas fa-chevron-down"></i>';
+                btn.style.backgroundColor = 'transparent'; btn.style.color = 'var(--primary)';
+            } else {
+                answerDiv.classList.add('show');
+                btn.innerHTML = 'إخفاء الإجابة <i class="fas fa-chevron-up"></i>';
+                btn.style.backgroundColor = 'rgba(0, 86, 179, 0.1)'; btn.style.color = 'var(--primary)';
+            }
+        }
+
+        function switchTab(sectionId, btn, chapterNum) {
+            document.querySelectorAll(`#chapter-${chapterNum} .section-content`).forEach(el => el.classList.remove('active'));
+            document.querySelectorAll(`#chapter-${chapterNum} .tab-btn`).forEach(el => el.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        function showChapter(chapterNum) {
+            document.querySelectorAll('.chapter-container').forEach(el => el.classList.remove('active'));
+            const chapterEl = document.getElementById(`chapter-${chapterNum}`);
+            if(chapterEl) chapterEl.classList.add('active');
+            
+            const titleText = chaptersTitles[chapterNum] || `الوحدة ${chapterNum}`;
+            document.getElementById('chapterTitle').innerHTML = `<i class="fas fa-book-open"></i> ${titleText}`;
+            
+            document.getElementById('prevBtn').disabled = (chapterNum === 1);
+            document.getElementById('nextBtn').disabled = (chapterNum === totalChapters);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function changeChapter(direction) {
+            const newChapter = currentChapter + direction;
+            if (newChapter >= 1 && newChapter <= totalChapters) {
+                currentChapter = newChapter;
+                const url = new URL(window.location);
+                url.searchParams.set('ch', currentChapter);
+                window.history.pushState({}, '', url);
+                showChapter(currentChapter);
+            }
+        }
+    </script>
+</body>
+</html>
+

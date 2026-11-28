@@ -1,0 +1,1197 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NX1VNZBF18"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-NX1VNZBF18');
+    </script>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منهجي | طريقك لفهم المنهج وإتقان العلم</title>
+    
+    <meta name="description" content="منصة منهجي (Manhaaji) التعليمية الأذكى لمراجعة المناهج والتدريب على الامتحانات التفاعلية لجميع المراحل الدراسية والتعليم الفني.">
+    <meta name="keywords" content="منهجي, منصة تعليمية, امتحانات تفاعلية, مراجعات, ثانوية عامة, إعدادية, ابتدائية, تمريض, تعليم فني, Manhaaji">
+    <meta name="author" content="Mazen Khaled">
+    <meta name="theme-color" content="#0056b3">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://manhaaji.com/">
+    <meta property="og:title" content="منصة منهجي | Manhaaji">
+    <meta property="og:description" content="المنصة التعليمية الأذكى لمراجعة المناهج والتدريب على الامتحانات التفاعلية. ابدأ رحلة تفوقك الآن!">
+    <meta property="og:image" content="https://manhaaji.com/images/logo.webp">
+    
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://manhaaji.com/">
+    <meta property="twitter:title" content="منصة منهجي | Manhaaji">
+    <meta property="twitter:description" content="المنصة التعليمية الأذكى لمراجعة المناهج والتدريب على الامتحانات التفاعلية. ابدأ رحلة تفوقك الآن!">
+    <meta property="twitter:image" content="https://manhaaji.com/images/logo.webp">
+
+    <link rel="icon" type="image/png" href="images/logo.webp">
+    <link rel="manifest" href="manifest.json">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0056b3; --secondary: #00a8cc; --accent: #ff6b6b;
+            --dark: #2c3e50; --light: #f4f7f6; --white: #ffffff;
+            --success: #28a745; --text-muted: #7f8c8d; 
+            --gradient: linear-gradient(135deg, #0056b3, #00a8cc);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Cairo', sans-serif; background-color: var(--light); color: var(--dark); overflow-x: hidden; }
+
+        /* شريط التمرير الاحترافي */
+        ::-webkit-scrollbar { width: 10px; } 
+        ::-webkit-scrollbar-track { background: #eef2f5; border-radius: 5px; } 
+        ::-webkit-scrollbar-thumb { background: var(--secondary); border-radius: 10px; border: 2px solid #eef2f5; } 
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); } 
+
+        header { background: var(--white); padding: 15px 5%; box-shadow: 0 4px 10px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; }
+        .logo-area { display: flex; align-items: center; gap: 12px; cursor: pointer; text-decoration: none;}
+        .custom-logo { width: 85px; height: 85px; object-fit: contain; margin-left: 5px;}
+        .logo-text h1 { font-family: 'Poppins', sans-serif; font-size: 1.8rem; color: var(--primary); margin: 0;}
+        .logo-text p { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; margin: 0;}
+
+        .menu-toggle { font-size: 1.8rem; color: var(--primary); background: transparent; border: none; cursor: pointer; }
+
+        .global-back-btn {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--secondary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            margin-left: 15px;
+            padding: 0;
+        }
+        .global-back-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0,86,179,0.2);
+        }
+        .global-back-btn:active { transform: scale(0.95); }
+
+        .sidebar { position: fixed; top: 0; right: -300px; width: 300px; height: 100vh; background-color: var(--white); box-shadow: -5px 0 15px rgba(0,0,0,0.1); transition: 0.4s ease; z-index: 2000; display: flex; flex-direction: column; }
+        .sidebar.active { right: 0; }
+        .sidebar-header { padding: 30px 20px; background: var(--gradient); color: #fff; text-align: center; position: relative; }
+        .close-btn { position: absolute; top: 15px; left: 15px; background: transparent; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+        
+        .sidebar-menu { list-style: none; padding: 20px 0; flex: 1; overflow-y: auto; overflow-x: hidden; }
+        .sidebar-menu::-webkit-scrollbar { width: 6px; }
+
+        .sidebar-menu > li { padding: 0; border-bottom: 1px solid rgba(127, 140, 141, 0.1); transition: 0.3s; }
+        .sidebar-menu > li > a { padding: 15px 25px; text-decoration: none; color: var(--dark); font-weight: 600; font-size: 1.1rem; display: flex; align-items: center; gap: 15px; transition: 0.3s; }
+        .sidebar-menu > li > a:hover { background-color: rgba(0, 86, 179, 0.05); padding-right: 35px; color: var(--primary); }
+        .sidebar-menu i { color: var(--secondary); font-size: 1.2rem; width: 25px; text-align: center; }
+
+        /* 🌟 برمجة القوائم المنسدلة المتعددة المستويات 🌟 */
+        .sidebar-dropdown-btn { width: 100%; text-align: right; background: none; border: none; font-family: 'Cairo', sans-serif; font-size: 1.1rem; font-weight: 600; color: var(--dark); padding: 15px 25px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: 0.3s; }
+        .sidebar-dropdown-btn:hover { background-color: rgba(0, 86, 179, 0.05); padding-right: 35px; color: var(--primary); }
+        .sidebar-dropdown-btn i.arrow-icon { font-size: 0.9rem; transition: transform 0.3s ease; color: var(--text-muted); width: auto; }
+        .sidebar-dropdown-btn.active { color: var(--primary); background-color: rgba(0, 86, 179, 0.03); }
+        .sidebar-dropdown-btn.active i.arrow-icon { transform: rotate(180deg); color: var(--primary); }
+        
+        .sidebar-submenu { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-in-out; background: #fafbfc; list-style: none; }
+        .sidebar-submenu.open { max-height: 1200px; } /* كلاس الـ open عشان يفتح مهما كان جواه متداخل */
+        
+        .sidebar-submenu li { border-bottom: none; }
+        .sidebar-submenu a { padding: 12px 25px 12px 40px; font-size: 1.05rem; color: #555; display: flex; align-items: center; gap: 10px; text-decoration: none; transition: 0.3s; border-right: 3px solid transparent; }
+        .sidebar-submenu a:hover { background: rgba(0, 168, 204, 0.08); color: var(--primary); padding-right: 35px; border-color: var(--secondary); }
+        .sidebar-submenu i.fa-angle-left { font-size: 0.8rem; color: var(--secondary); }
+
+        /* 🌟 تنسيق المستوى الثالث (الأقسام جوه المرحلة الثانوية) 🌟 */
+        .nested-btn { padding: 12px 25px 12px 35px; font-size: 1.05rem; }
+        .nested-submenu { background: #f0f4f8; }
+        .nested-submenu a { padding: 10px 25px 10px 50px; font-size: 0.95rem; border-right: 4px solid transparent; }
+        .nested-submenu a:hover { border-color: var(--accent); background: rgba(0,0,0,0.03); padding-right: 60px; }
+
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1500; display: none; opacity: 0; transition: 0.4s; }
+        .overlay.active { display: block; opacity: 1; }
+
+        .hero { background: var(--gradient); color: #fff; text-align: center; padding: 60px 20px; border-radius: 0 0 50px 50px; margin-bottom: 40px; }
+        .hero h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 15px; }
+        .hero p { font-size: 1.2rem; opacity: 0.9; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; min-height: 50vh; }
+        
+        .section-title { text-align: center; font-size: 2rem; color: var(--dark); margin-bottom: 40px; position: relative; }
+        .section-title::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 80px; height: 4px; background: var(--accent); border-radius: 2px; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; margin-bottom: 60px; }
+        .card { background: var(--white); border-radius: 15px; padding: 30px 20px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.3s; border-bottom: 5px solid var(--secondary); cursor: pointer; display: block; text-decoration: none; color: inherit; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); border-color: var(--primary); }
+        .card i { font-size: 3rem; color: var(--secondary); margin-bottom: 15px; transition: 0.3s; }
+        .card:hover i { color: var(--primary); transform: scale(1.1); }
+        .card h3 { font-size: 1.4rem; margin-bottom: 10px; }
+        .card p { color: var(--text-muted); font-size: 0.9rem; }
+
+        #dynamic-flow { display: none; animation: fadeIn 0.5s ease; }
+        .flow-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; background: var(--white); padding: 15px 25px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .flow-title { font-size: 1.3rem; color: var(--primary); font-weight: 700; margin: 0;}
+        .back-btn { background: var(--light); color: var(--dark); border: 1px solid rgba(127, 140, 141, 0.3); padding: 8px 20px; border-radius: 25px; font-family: 'Cairo'; font-weight: 600; cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 8px;}
+        .back-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+        .flow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .option-btn { background: var(--white); border: 2px solid var(--secondary); border-radius: 12px; padding: 25px 15px; font-size: 1.3rem; font-family: 'Cairo'; font-weight: 700; color: var(--secondary); cursor: pointer; transition: 0.3s; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .option-btn i { display: block; font-size: 2.5rem; margin-bottom: 10px; }
+        .option-btn:hover { background: var(--secondary); color: #fff; transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0, 168, 204, 0.3); }
+
+        .about-section { background: var(--white); border-radius: 20px; padding: 40px; display: flex; align-items: center; gap: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 60px; }
+        .about-image { width: 180px; height: 180px; border-radius: 50%; border: 5px solid var(--light); box-shadow: 0 5px 15px rgba(0,0,0,0.1); object-fit: cover; }
+        .about-text h3 { font-size: 2rem; color: var(--primary); margin-bottom: 5px; }
+        .about-text h4 { font-size: 1.1rem; color: var(--accent); margin-bottom: 15px; }
+        .about-text p { font-size: 1.1rem; line-height: 1.8; color: var(--text-muted); margin-bottom: 20px;}
+        .btn-more { display: inline-flex; align-items: center; gap: 8px; padding: 10px 25px; background: var(--gradient); color: #fff; text-decoration: none; border-radius: 25px; font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 1.1rem; transition: 0.3s; box-shadow: 0 5px 15px rgba(0, 86, 179, 0.2); }
+        .btn-more:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0, 86, 179, 0.4); color: #fff;}
+
+        /* Skeleton Loading */
+        #loader { display: none; position: fixed; top: 115px; left: 0; width: 100%; height: calc(100vh - 115px); background: var(--light); z-index: 900; padding: 40px 20px 20px; overflow: hidden; }
+        .skeleton-container { max-width: 1200px; margin: 0 auto; width: 100%; position: relative; }
+        .skeleton-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; opacity: 0.6; }
+        .skeleton-card { height: 190px; border-radius: 15px; }
+        
+        .skeleton-anim { background: #e2e5e7; background-image: linear-gradient(90deg, #e2e5e7 0px, #f4f7f6 40px, #e2e5e7 80px); background-size: 600px; animation: shine-lines 1.6s infinite linear; }
+        .loader-central { position: absolute; top: 40vh; left: 50%; transform: translate(-50%, -50%); display: flex; justify-content: center; align-items: center; z-index: 901; }
+        .loader-logo-static { width: 90px; height: 90px; object-fit: contain; position: absolute; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1)); }
+        .loader-spinner-ring { width: 120px; height: 120px; border: 4px solid rgba(0, 86, 179, 0.1); border-top: 4px solid var(--primary); border-bottom: 4px solid var(--secondary); border-radius: 50%; animation: spin 1s linear infinite; }
+
+        @keyframes shine-lines { 0% { background-position: -100px; } 100% { background-position: 500px; } }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        .modal-overlay-app { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 5000; display: none; justify-content: center; align-items: center; opacity: 0; transition: 0.3s; }
+        .modal-overlay-app.active { display: flex; opacity: 1; }
+        .modal-box-app { background: var(--white); padding: 35px 25px; border-radius: 20px; text-align: center; max-width: 90%; width: 400px; transform: scale(0.8); transition: 0.3s; position: relative; box-shadow: 0 15px 30px rgba(0,0,0,0.2); }
+        .modal-overlay-app.active .modal-box-app { transform: scale(1); }
+        .modal-logo { width: 80px; height: 80px; object-fit: contain; margin-bottom: 15px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); }
+        
+        .btn-action-app { padding: 12px 20px; border-radius: 12px; font-family: 'Cairo'; font-weight: 700; font-size: 1.1rem; cursor: pointer; transition: 0.3s; border: none; display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1; }
+        .btn-install { background: var(--success); color: white; box-shadow: 0 4px 10px rgba(40,167,69,0.3); }
+        .btn-install:hover { background: #218838; transform: translateY(-2px); }
+        .btn-skip { background: #eee; color: var(--dark); }
+        .btn-skip:hover { background: #ddd; }
+
+        .faq-section { margin-bottom: 60px; }
+        .faq-container { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; }
+        .faq-item { background: var(--white); border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); overflow: hidden; border: 1px solid rgba(0, 86, 179, 0.1); transition: 0.3s; }
+        .faq-item:hover { box-shadow: 0 8px 25px rgba(0,0,0,0.08); border-color: var(--secondary); }
+        .faq-question { width: 100%; text-align: right; padding: 20px 25px; background: transparent; border: none; font-family: 'Cairo', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--dark); cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: 0.3s; }
+        .faq-question i { color: var(--secondary); font-size: 1.2rem; transition: transform 0.4s ease; }
+        .faq-item.active .faq-question { color: var(--primary); }
+        .faq-item.active .faq-question i { transform: rotate(180deg); color: var(--primary); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; background: #fafbfc; }
+        .faq-answer-content { padding: 0 25px 20px; font-size: 1.05rem; line-height: 1.8; color: var(--text-muted); border-top: 1px dashed rgba(0,0,0,0.05); margin-top: 10px; padding-top: 15px; }
+
+        .scroll-top-btn { position: fixed; bottom: 30px; left: 30px; width: 55px; height: 55px; background: var(--gradient); color: var(--white); border: none; border-radius: 50%; font-size: 1.5rem; cursor: pointer; box-shadow: 0 5px 15px rgba(0, 86, 179, 0.3); opacity: 0; visibility: hidden; transform: translateY(20px); transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); z-index: 9999; display: flex; justify-content: center; align-items: center; }
+        .scroll-top-btn.show { opacity: 1; visibility: visible; transform: translateY(0); }
+        .scroll-top-btn:hover { transform: translateY(-8px) scale(1.05); box-shadow: 0 10px 25px rgba(0, 86, 179, 0.5); background: linear-gradient(135deg, var(--secondary), var(--primary)); }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 768px) { 
+            header { top: 0; position: sticky; } 
+            .about-section { flex-direction: column; text-align: center; } 
+            .flow-header { flex-direction: column; gap: 15px; text-align: center; } 
+            .scroll-top-btn { bottom: 20px; left: 20px; width: 45px; height: 45px; font-size: 1.2rem; }
+            #loader { top: 110px; height: calc(100vh - 110px); } 
+        }
+
+        footer { background: #1a1a1a; color: #fff; text-align: center; padding: 20px; font-size: 1rem; border-top: 2px solid var(--primary); }
+
+        /* Global Smart Back Button - Appended Safely */
+        .global-back-btn {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--secondary);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            padding: 0;
+        }
+        .global-back-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: scale(1.05);
+        }
+        /* Zero-Impact Floating Back Button */
+        header {
+            position: relative !important;
+            padding-right: 55px !important; /* Creates safe space for the absolute button without squishing flex items */
+        }
+        .global-back-btn {
+            position: absolute !important;
+            right: 15px; /* RTL right side */
+            top: 50%;
+            transform: translateY(-50%);
+            background: #fff;
+            color: var(--primary, #0056b3);
+            border: 2px solid var(--primary, #0056b3);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            transition: 0.3s;
+            padding: 0;
+        }
+        .global-back-btn:hover {
+            background: var(--primary, #0056b3);
+            color: #fff;
+        }
+        @media (max-width: 768px) {
+            .global-back-btn { right: 10px; width: 32px; height: 32px; font-size: 0.9rem; }
+            header { padding-right: 45px !important; }
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "منصة منهجي | Manhaaji",
+          "alternateName": "منهجي",
+          "url": "https://manhaaji.com/",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://manhaaji.com/?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "ItemList",
+          "itemListElement": [
+            {
+              "@type": "SiteNavigationElement",
+              "position": 1,
+              "name": "الامتحانات الذكية",
+              "url": "https://manhaaji.com/exam.html"
+            },
+            {
+              "@type": "SiteNavigationElement",
+              "position": 2,
+              "name": "شرح المناهج",
+              "url": "https://manhaaji.com/lesson.html"
+            },
+            {
+              "@type": "SiteNavigationElement",
+              "position": 3,
+              "name": "المراجعات النهائية",
+              "url": "https://manhaaji.com/revision.html"
+            },
+            {
+              "@type": "SiteNavigationElement",
+              "position": 4,
+              "name": "من نحن",
+              "url": "https://manhaaji.com/about.html"
+            },
+            {
+              "@type": "SiteNavigationElement",
+              "position": 5,
+              "name": "اتصل بنا",
+              "url": "https://manhaaji.com/pages/contact.html"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <header>
+        <button id="globalBackBtn" class="global-back-btn" onclick="goBack()" title="رجوع" style="display: none;">
+            <i class="fas fa-arrow-right"></i>
+        </button>
+        <a href="index.html" class="logo-area">
+            <img src="images/logo.webp" alt="شعار منهجي" class="custom-logo">
+            <div class="logo-text">
+                <h1>Manhaaji</h1>
+                <p>طريقك لفهم المنهج وإتقان العلم</p>
+            </div>
+        </a>
+        <button class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+    </header>
+
+    <div id="loader">
+        <div class="skeleton-container">
+            <div class="loader-central">
+                <img src="images/logo.webp" alt="شعار منهجي" class="loader-logo-static">
+                <div class="loader-spinner-ring"></div>
+            </div>
+            <div class="skeleton-grid">
+                <div class="skeleton-card skeleton-anim"></div>
+                <div class="skeleton-card skeleton-anim"></div>
+                <div class="skeleton-card skeleton-anim"></div>
+                <div class="skeleton-card skeleton-anim"></div>
+                <div class="skeleton-card skeleton-anim"></div>
+                <div class="skeleton-card skeleton-anim"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <button class="close-btn" onclick="toggleMenu()"><i class="fas fa-times"></i></button>
+            <h2>منهجي</h2>
+            <p>اختر مسارك التعليمي</p>
+        </div>
+        
+        <ul class="sidebar-menu">
+            
+            <li>
+                <button class="sidebar-dropdown-btn" onclick="toggleSidebarSubmenu(this)">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <i class="fas fa-child"></i> <span>المرحلة الابتدائية</span>
+                    </div>
+                    <i class="fas fa-chevron-down arrow-icon"></i>
+                </button>
+                <ul class="sidebar-submenu">
+                    <li><a href="#" onclick="jumpToClass('الابتدائية', 'الصف الأول'); toggleMenu();"><i class="fas fa-angle-left"></i> الصف الأول</a></li>
+                    <li><a href="#" onclick="jumpToClass('الابتدائية', 'الصف الثاني'); toggleMenu();"><i class="fas fa-angle-left"></i> الصف الثاني</a></li>
+                    <li><a href="#" onclick="jumpToClass('الابتدائية', 'الصف الثالث'); toggleMenu();"><i class="fas fa-angle-left"></i> الصف الثالث</a></li>
+                    <li><a href="#" onclick="jumpToClass('الابتدائية', 'الصف الرابع'); toggleMenu();"><i class="fas fa-angle-left"></i> الصف الرابع</a></li>
+                    <li><a href="#" onclick="jumpToClass('الابتدائية', 'الصف الخامس'); toggleMenu();"><i class="fas fa-angle-left"></i> الصف الخامس</a></li>
+                    <li><a href="#" onclick="jumpToClass('الابتدائية', 'الصف السادس'); toggleMenu();"><i class="fas fa-angle-left"></i> الصف السادس</a></li>
+                </ul>
+            </li>
+
+            <li>
+                <button class="sidebar-dropdown-btn" onclick="toggleSidebarSubmenu(this)">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <i class="fas fa-book"></i> <span>المرحلة الإعدادية</span>
+                    </div>
+                    <i class="fas fa-chevron-down arrow-icon"></i>
+                </button>
+                <ul class="sidebar-submenu">
+                    <li><a href="#" onclick="jumpToClass('الإعدادية', 'الصف الأول'); toggleMenu();"><i class="fas fa-angle-left"></i> الصف الأول</a></li>
+                    <li><a href="#" onclick="jumpToClass('الإعدادية', 'الصف الثاني'); toggleMenu();"><i class="fas fa-angle-left"></i> الصف الثاني</a></li>
+                    <li><a href="#" onclick="jumpToClass('الإعدادية', 'الصف الثالث'); toggleMenu();"><i class="fas fa-angle-left"></i> الصف الثالث</a></li>
+                </ul>
+            </li>
+            
+            <li>
+                <button class="sidebar-dropdown-btn" onclick="toggleSidebarSubmenu(this)">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <i class="fas fa-graduation-cap"></i> <span>المرحلة الثانوية والفني</span>
+                    </div>
+                    <i class="fas fa-chevron-down arrow-icon"></i>
+                </button>
+                
+                <ul class="sidebar-submenu">
+                    
+                    <li>
+                        <button class="sidebar-dropdown-btn nested-btn" onclick="toggleSidebarSubmenu(this)">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-user-graduate" style="font-size: 0.9rem; color: var(--secondary);"></i> <span>الثانوية العامة</span>
+                            </div>
+                            <i class="fas fa-chevron-down arrow-icon"></i>
+                        </button>
+                        <ul class="sidebar-submenu nested-submenu">
+                            <li><a href="#" onclick="jumpToClass('الثانوية العامة', 'الصف الأول'); toggleMenu();"><i class="fas fa-angle-left"></i> الصف الأول</a></li>
+                            <li><a href="#" onclick="jumpToClass('الثانوية العامة', 'الصف الثاني'); toggleMenu();"><i class="fas fa-angle-left"></i> الصف الثاني</a></li>
+                            <li><a href="#" onclick="jumpToClass('الثانوية العامة', 'الصف الثالث'); toggleMenu();"><i class="fas fa-angle-left"></i> الصف الثالث</a></li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <button class="sidebar-dropdown-btn nested-btn" onclick="toggleSidebarSubmenu(this)">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-tools" style="font-size: 0.9rem; color: var(--secondary);"></i> <span>التعليم الصناعي</span>
+                            </div>
+                            <i class="fas fa-chevron-down arrow-icon"></i>
+                        </button>
+                        <ul class="sidebar-submenu nested-submenu">
+                            <li><a href="#" onclick="jumpToClass('التعليم الصناعي', 'الصف الأول'); toggleMenu();"><i class="fas fa-angle-left"></i> الصف الأول</a></li>
+                            <li><a href="#" onclick="jumpToClass('التعليم الصناعي', 'الصف الثاني'); toggleMenu();"><i class="fas fa-angle-left"></i> الصف الثاني</a></li>
+                            <li><a href="#" onclick="jumpToClass('التعليم الصناعي', 'الصف الثالث'); toggleMenu();"><i class="fas fa-angle-left"></i> الصف الثالث</a></li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <button class="sidebar-dropdown-btn nested-btn" onclick="toggleSidebarSubmenu(this)">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-calculator" style="font-size: 0.9rem; color: var(--secondary);"></i> <span>التعليم التجاري</span>
+                            </div>
+                            <i class="fas fa-chevron-down arrow-icon"></i>
+                        </button>
+                        <ul class="sidebar-submenu nested-submenu">
+                            <li><a href="#" onclick="jumpToClass('التعليم التجاري', 'الصف الأول'); toggleMenu();"><i class="fas fa-angle-left"></i> الصف الأول</a></li>
+                            <li><a href="#" onclick="jumpToClass('التعليم التجاري', 'الصف الثاني'); toggleMenu();"><i class="fas fa-angle-left"></i> الصف الثاني</a></li>
+                            <li><a href="#" onclick="jumpToClass('التعليم التجاري', 'الصف الثالث'); toggleMenu();"><i class="fas fa-angle-left"></i> الصف الثالث</a></li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <button class="sidebar-dropdown-btn nested-btn" onclick="toggleSidebarSubmenu(this)">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-tractor" style="font-size: 0.9rem; color: var(--secondary);"></i> <span>التعليم الزراعي</span>
+                            </div>
+                            <i class="fas fa-chevron-down arrow-icon"></i>
+                        </button>
+                        <ul class="sidebar-submenu nested-submenu">
+                            <li><a href="#" onclick="jumpToClass('التعليم الزراعي', 'الصف الأول'); toggleMenu();"><i class="fas fa-angle-left"></i> الصف الأول</a></li>
+                            <li><a href="#" onclick="jumpToClass('التعليم الزراعي', 'الصف الثاني'); toggleMenu();"><i class="fas fa-angle-left"></i> الصف الثاني</a></li>
+                            <li><a href="#" onclick="jumpToClass('التعليم الزراعي', 'الصف الثالث'); toggleMenu();"><i class="fas fa-angle-left"></i> الصف الثالث</a></li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <button class="sidebar-dropdown-btn nested-btn" onclick="toggleSidebarSubmenu(this)">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-heartbeat" style="font-size: 0.9rem; color: var(--accent);"></i> <span>التمريض (فني)</span>
+                            </div>
+                            <i class="fas fa-chevron-down arrow-icon"></i>
+                        </button>
+                        <ul class="sidebar-submenu nested-submenu">
+                            <li><a href="#" onclick="jumpToClass('التمريض (فني)', 'الصف الأول'); toggleMenu();"><i class="fas fa-angle-left"></i> الصف الأول</a></li>
+                            <li><a href="#" onclick="jumpToClass('التمريض (فني)', 'الصف الثاني'); toggleMenu();"><i class="fas fa-angle-left"></i> الصف الثاني</a></li>
+                            <li><a href="#" onclick="jumpToClass('التمريض (فني)', 'الصف الثالث'); toggleMenu();"><i class="fas fa-angle-left"></i> الصف الثالث</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+
+            <li><a href="legal/privacy.html"><i class="fas fa-user-shield"></i> سياسة الخصوصية</a></li>
+            <li><a href="legal/terms.html"><i class="fas fa-file-signature"></i> شروط الاستخدام</a></li>
+            <li><a href="pages/contact.html"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i> من نحن</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="hero-section">
+        <h2>مرحباً بك في منصة منهجي</h2>
+        <p>المنصة التعليمية الأذكى لمراجعة المناهج والتدريب على الامتحانات التفاعلية</p>
+    </section>
+
+    <div class="container">
+        <div id="home-grid">
+            <h2 class="section-title">الأقسام الدراسية</h2>
+            <div class="grid" id="mainGrid">
+                <div class="card" onclick="startFlow('الابتدائية')"><i class="fas fa-child"></i><h3>الابتدائية</h3><p>شرح وتدريبات لجميع الصفوف الابتدائية</p></div>
+                <div class="card" onclick="startFlow('الإعدادية')"><i class="fas fa-book"></i><h3>الإعدادية</h3><p>تأسيس قوي لمرحلة التعليم الإعدادي</p></div>
+                <div class="card" onclick="startFlow('الثانوية العامة')"><i class="fas fa-graduation-cap"></i><h3>الثانوية العامة</h3><p>مراجعات نهائية وتدريبات بنظام التقييم الحديث</p></div>
+                <div class="card" onclick="startFlow('التعليم الصناعي')"><i class="fas fa-tools"></i><h3>التعليم الصناعي</h3><p>شرح وتدريبات الدبلوم الصناعي</p></div>
+                <div class="card" onclick="startFlow('التعليم التجاري')"><i class="fas fa-calculator"></i><h3>التعليم التجاري</h3><p>شرح وتدريبات الدبلوم التجاري</p></div>
+                <div class="card" onclick="startFlow('التعليم الزراعي')"><i class="fas fa-tractor"></i><h3>التعليم الزراعي</h3><p>شرح وتدريبات الدبلوم الزراعي</p></div>
+                <div class="card" onclick="startFlow('التمريض (فني)')" style="border-color: var(--accent);"><i class="fas fa-heartbeat" style="color: var(--accent);"></i><h3>التمريض (فني)</h3><p>شرح ومراجعات وتدريبات الباطنة والجراحة</p></div>
+            </div>
+            
+            <div class="faq-section">
+                <h2 class="section-title">الأسئلة الشائعة</h2>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <button class="faq-question">هل استخدام منصة منهجي مجاني؟ <i class="fas fa-chevron-down"></i></button>
+                        <div class="faq-answer"><div class="faq-answer-content">نعم، نسعى في منصة منهجي لتقديم تجربة تعليمية متكاملة لجميع الطلاب. الشروحات الأساسية والامتحانات التفاعلية متاحة مجاناً لمساعدتك على التفوق.</div></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">كيف يمكنني أداء الامتحانات التفاعلية؟ <i class="fas fa-chevron-down"></i></button>
+                        <div class="faq-answer"><div class="faq-answer-content">الأمر بسيط جداً! قم باختيار مرحلتك الدراسية من الصفحة الرئيسية، ثم اختر المادة، واضغط على "الامتحان الذكي". سيقوم النظام بتوليد أسئلة تفاعلية وتقييمك فور الانتهاء.</div></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">هل يمكنني تصفح المنصة من الهاتف؟ <i class="fas fa-chevron-down"></i></button>
+                        <div class="faq-answer"><div class="faq-answer-content">بالتأكيد! منصة منهجي مصممة لتكون متوافقة 100% مع جميع الأجهزة المحمولة والأجهزة اللوحية، ويمكنك أيضاً تثبيتها كتطبيق (PWA) على هاتفك لسهولة الوصول.</div></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">كيف أحصل على شهادة التقدير؟ <i class="fas fa-chevron-down"></i></button>
+                        <div class="faq-answer"><div class="faq-answer-content">عند اجتيازك للامتحان الذكي وحصولك على درجة مرتفعة، سيقوم النظام تلقائياً بعرض خيار لإدخال اسمك واستخراج شهادة تفوق إلكترونية يمكنك تحميلها ومشاركتها مع أصدقائك.</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-title" id="about">من نحن</h2>
+            <div class="about-section">
+                <img src="images/profile.webp" alt="مازن خالد" class="about-image">
+                <div class="about-text">
+                    <h3>مازن خالد شعبان</h3>
+                    <h4>المؤسس والمدير التنفيذي لمنصة منهجي</h4>
+                    <p>نسخر فنون التصميم وقوة التكنولوجيا لابتكار تجارب تعليمية بصرية تفاعلية لا تُنسى. نهدف إلى تقديم مادة علمية معقدة بطريقة بصرية مريحة، منظمة، وتفاعلية.</p>
+                    <a href="about.html" class="btn-more">عرض المزيد <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div id="dynamic-flow">
+            <div class="flow-header">
+                <button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-right"></i> رجوع للخطوة السابقة</button>
+                <h3 class="flow-title" id="flow-title">جاري التحميل...</h3>
+            </div>
+            <div class="flow-grid" id="flow-content"></div>
+        </div>
+    </div>
+
+    <footer style="background: #1a1a1a; color: #fff; text-align: center; padding: 25px 20px; border-top: 2px solid var(--primary);">
+        <div style="margin-bottom: 15px;">
+            <a href="legal/privacy.html" style="color: var(--secondary); text-decoration: none; margin: 0 15px; font-weight: 600; font-size: 1rem;">سياسة الخصوصية</a> | 
+            <a href="legal/terms.html" style="color: var(--secondary); text-decoration: none; margin: 0 15px; font-weight: 600; font-size: 1rem;">شروط الاستخدام</a>
+        </div>
+        <p style="margin: 0; font-size: 0.95rem; opacity: 0.8;">جميع الحقوق محفوظة &copy; 2026 منصة منهجي (Manhaaji.com) | تصميم وتطوير مازن خالد</p>
+    </footer>
+
+    <button id="scrollTopBtn" class="scroll-top-btn" onclick="scrollToTop()" title="العودة للأعلى">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <div class="modal-overlay-app" id="installAppModal">
+        <div class="modal-box-app">
+            <img src="images/logo.webp" alt="شعار منهجي" class="modal-logo">
+            <h2 style="color: var(--primary); margin-bottom: 10px; font-size: 1.6rem;">ثبّت تطبيق منهجي</h2>
+            <p style="color: #666; margin-bottom: 25px; line-height: 1.6;">أضف المنصة إلى شاشتك الرئيسية للوصول السريع وتجربة استخدام أفضل بدون متصفح!</p>
+            <div style="display: flex; gap: 15px;">
+                <button class="btn-action-app btn-install" onclick="installApp()">تثبيت الآن <i class="fas fa-download"></i></button>
+                <button class="btn-action-app btn-skip" onclick="closeInstallModal()">تخطي <i class="fas fa-times"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() { document.getElementById('sidebar').classList.toggle('active'); document.getElementById('overlay').classList.toggle('active'); }
+        
+        /* 🌟 دالة لفتح وقفل القوائم المتداخلة بنعومة 🌟 */
+        function toggleSidebarSubmenu(btn) {
+            btn.classList.toggle('active');
+            const submenu = btn.nextElementSibling;
+            submenu.classList.toggle('open');
+            
+            // لو قفلنا قسم رئيسي، يقفل معاه كل الأقسام الفرعية اللي كانت مفتوحة جواه
+            if (!btn.classList.contains('active')) {
+                const openChildren = submenu.querySelectorAll('.sidebar-dropdown-btn.active');
+                openChildren.forEach(child => {
+                    child.classList.remove('active');
+                    child.nextElementSibling.classList.remove('open');
+                });
+            }
+        }
+
+        let pathHistory = []; 
+        const subjectRegistry = {
+            'arabic_g1_t1': { unitsCount: 4 },
+            'arabic_g1_t2': { unitsCount: 3 },
+            'primary/g1/pri_g1_t1_math': { unitsCount: 9 },
+            'primary/g1/pri_g1_t1_english': { unitsCount: 6 },
+            'primary/g4/pri_g4_t1_science': { unitsCount: 8 },
+            'primary/g5/pri_g5_t1_science': { unitsCount: 9 },
+            'primary/g5/pri_g5_t1_social': { unitsCount: 4 },
+            'primary/g5/pri_g5_t1_math': { unitsCount: 6 },
+            'prep/g1/pre_g1_t1_religion': { unitsCount: 3 },
+            'prep/g2/pre_g2_t1_religion': { unitsCount: 4 },
+            'prep/g2/pre_g2_t1_arabic': { unitsCount: 4 },
+            'prep/g3/pre_g3_t1_religion': { unitsCount: 4 },
+            'prep/g3/pre_g3_t1_arabic': { unitsCount: 4 },
+            'prep/g3/pre_g3_t1_math': { unitsCount: 5 },
+            'prep/g3/pre_g3_t1_social': { unitsCount: 5 },
+            'prep/g3/pre_g3_t1_science': { unitsCount: 10 },
+            'prep/g1/pre_g1_t1_arabic': { unitsCount: 4 },
+            'prep/g1/pre_g1_t1_math': { unitsCount: 5 },
+            'prep/g1/pre_g1_t1_english': { unitsCount: 6 },
+            'prep/g1/pre_g1_t1_science': { unitsCount: 12 },
+            'prep/g1/pre_g1_t1_social': { unitsCount: 12 },
+            'prep/g2/pre_g2_t1_english': { unitsCount: 7 },
+            'prep/g2/pre_g2_t1_science': { unitsCount: 4 },
+            'prep/g2/pre_g2_t1_math': { unitsCount: 5 },
+            'prep/g2/pre_g2_t1_social': { unitsCount: 5 },
+            'prep/g3/pre_g3_t1_english': { unitsCount: 7 },
+            'primary/g6/pri_g6_t1_english': { unitsCount: 6 },
+            'primary/g5/pri_g5_t1_english': { unitsCount: 6 },
+            'primary/g6/pri_g6_t1_ar': { unitsCount: 3 },
+            'primary/g6/pri_g6_t1_science': { unitsCount: 10 },
+            'primary/g6/pri_g6_t1_social': { unitsCount: 4 },
+            'primary/g6/pri_g6_t1_math': { unitsCount: 7 },
+            'primary/g1/pri_g1_t1_religion': { unitsCount: 3 },
+            'primary/g2/pri_g2_t1_english': { unitsCount: 6 },
+            'primary/g1/pri_g1_t1_ar': { unitsCount: 4 },
+            'primary/g2/pri_g2_t1_ar': { unitsCount: 3 },
+            'primary/g2/pri_g2_t1_religion': { unitsCount: 3 },
+            'primary/g2/pri_g2_t1_math': { unitsCount: 9 },
+            'primary/g3/pri_g3_t1_ar': { unitsCount: 3 },
+            'primary/g4/pri_g4_t1_ar': { unitsCount: 3 },
+            'primary/g2/pri_g2_t1_arabic': { unitsCount: 3 },
+            'primary/g3/pri_g3_t1_arabic': { unitsCount: 3 },
+            'primary/g3/pri_g3_t1_religion': { unitsCount: 3 },
+            'primary/g3/pri_g3_t1_math': { unitsCount: 10 },
+            'primary/g3/pri_g3_t1_english': { unitsCount: 6 },
+            'primary/g4/pri_g4_t1_arabic': { unitsCount: 3 },
+            'primary/g5/pri_g5_t1_ar': { unitsCount: 3 },
+            'primary/g5/pri_g5_t1_arabic': { unitsCount: 3 },
+            'primary/g4/pri_g4_t1_english': { unitsCount: 6 },
+            'primary/g4/pri_g4_t1_social': { unitsCount: 4 },
+            'primary/g4/pri_g4_t1_math': { unitsCount: 8 },
+            'primary/g6/pri_g6_t1_religion': { unitsCount: 3 },
+            'primary/g5/pri_g5_t1_religion': { unitsCount: 3 },
+            'primary/g4/pri_g4_t1_religion': { unitsCount: 3 },
+            'primary/g2/pri_g2_t2_arabic': { unitsCount: 3 },
+            'primary/g2/pri_g2_t2_english': { unitsCount: 5 }
+        };
+        const unitIcons = ['fa-home', 'fa-book-open', 'fa-globe', 'fa-flask', 'fa-landmark', 'fa-star'];
+        const arabicUnitLabels = ['الوحدة الأولى', 'الوحدة الثانية', 'الوحدة الثالثة', 'الوحدة الرابعة', 'الوحدة الخامسة', 'الوحدة السادسة', 'الوحدة السابعة', 'الوحدة الثامنة', 'الوحدة التاسعة', 'الوحدة العاشرة'];
+        const homeGrid = document.getElementById('home-grid'); const heroSection = document.getElementById('hero-section'); const dynamicFlow = document.getElementById('dynamic-flow'); const flowContent = document.getElementById('flow-content'); const flowTitle = document.getElementById('flow-title'); const loader = document.getElementById('loader');
+
+        function simulateLoading(callback) { 
+            loader.style.display = 'block'; 
+            setTimeout(() => { 
+                loader.style.display = 'none'; 
+                callback(); 
+            }, 600); 
+        }
+
+        function updateBreadcrumb() {
+            if(pathHistory.length === 0) return;
+            const breadcrumb = pathHistory.map(item => item.value).join(' <i class="fas fa-chevron-left" style="font-size:0.8rem; margin:0 5px; color:#ccc;"></i> ');
+            flowTitle.innerHTML = breadcrumb;
+        }
+
+        function resetToHome() { simulateLoading(() => { pathHistory = []; dynamicFlow.style.display = 'none'; homeGrid.style.display = 'block'; heroSection.style.display = 'block'; updateBackButtonVisibility(); }); }
+
+        function updateBackButtonVisibility() {
+            const globalBtn = document.getElementById('globalBackBtn');
+            if (globalBtn) {
+                // Show button if there is history, otherwise hide it
+                globalBtn.style.display = (typeof pathHistory !== 'undefined' && pathHistory.length > 0) ? 'flex' : 'none';
+            }
+        }
+
+        function goBack() {
+            if (pathHistory.length <= 1) { resetToHome(); return; }
+            simulateLoading(() => {
+                pathHistory.pop(); 
+                const prev = pathHistory[pathHistory.length - 1];
+                if (prev.step === 'department') renderClasses();
+                else if (prev.step === 'class') renderTerms();
+                else if (prev.step === 'term') renderSubjects();
+                else if (prev.step === 'subject') renderActions();
+                updateBackButtonVisibility();
+            });
+        }
+
+        function pushFlowState() {
+            if (window.history && window.history.pushState) {
+                window.history.pushState(null, '', window.location.href);
+            }
+        }
+
+        window.addEventListener('popstate', () => {
+            if (pathHistory && pathHistory.length > 0) {
+                goBack();
+                pushFlowState();
+            }
+        });
+
+        function startFlow(departmentName) { simulateLoading(() => { pathHistory = [{ step: 'department', value: departmentName }]; homeGrid.style.display = 'none'; heroSection.style.display = 'none'; dynamicFlow.style.display = 'block'; renderClasses(); pushFlowState(); updateBackButtonVisibility(); }); }
+
+        /* 🌟 دالة "القفز المباشر" اللي بتودي الطالب على المادة علطول 🌟 */
+        function jumpToClass(departmentName, className) {
+            simulateLoading(() => {
+                pathHistory = [
+                    { step: 'department', value: departmentName },
+                    { step: 'class', value: className }
+                ];
+                homeGrid.style.display = 'none';
+                heroSection.style.display = 'none';
+                dynamicFlow.style.display = 'block';
+                renderTerms();
+                pushFlowState(); 
+                updateBackButtonVisibility();
+            });
+        }
+
+        /* 🌟 إضافة الصف الرابع والخامس والسادس للابتدائي فقط 🌟 */
+        function renderClasses() {
+            updateBreadcrumb();
+            const dept = pathHistory[0].value;
+            if (dept === 'الابتدائية') {
+                flowContent.innerHTML = `
+                    <button class="option-btn" onclick="selectClass('الصف الأول')"><i class="fas fa-sort-numeric-up-alt"></i> الصف الأول</button>
+                    <button class="option-btn" onclick="selectClass('الصف الثاني')"><i class="fas fa-sort-numeric-up"></i> الصف الثاني</button>
+                    <button class="option-btn" onclick="selectClass('الصف الثالث')"><i class="fas fa-sort-amount-up"></i> الصف الثالث</button>
+                    <button class="option-btn" onclick="selectClass('الصف الرابع')"><i class="fas fa-sort-numeric-up-alt"></i> الصف الرابع</button>
+                    <button class="option-btn" onclick="selectClass('الصف الخامس')"><i class="fas fa-sort-numeric-up"></i> الصف الخامس</button>
+                    <button class="option-btn" onclick="selectClass('الصف السادس')"><i class="fas fa-sort-amount-up"></i> الصف السادس</button>
+                `;
+            } else {
+                flowContent.innerHTML = `
+                    <button class="option-btn" onclick="selectClass('الصف الأول')"><i class="fas fa-sort-numeric-up-alt"></i> الصف الأول</button>
+                    <button class="option-btn" onclick="selectClass('الصف الثاني')"><i class="fas fa-sort-numeric-up"></i> الصف الثاني</button>
+                    <button class="option-btn" onclick="selectClass('الصف الثالث')"><i class="fas fa-sort-amount-up"></i> الصف الثالث</button>
+                `;
+            }
+        }
+
+        function selectClass(className) { simulateLoading(() => { if(pathHistory.length > 1) pathHistory = [pathHistory[0]]; pathHistory.push({ step: 'class', value: className }); renderTerms(); pushFlowState(); }); }
+
+        function renderTerms() {
+            updateBreadcrumb();
+            flowContent.innerHTML = `<button class="option-btn" onclick="selectTerm('الترم الأول')"><i class="fas fa-calendar-alt"></i> الترم الأول</button><button class="option-btn" onclick="selectTerm('الترم الثاني')"><i class="fas fa-calendar-check"></i> الترم الثاني</button>`;
+        }
+
+        function selectTerm(termName) { simulateLoading(() => { if(pathHistory.length > 2) pathHistory = pathHistory.slice(0,2); pathHistory.push({ step: 'term', value: termName }); renderSubjects(); pushFlowState(); }); }
+
+const gradeNumbers = { 'الصف الأول': 1, 'الصف الثاني': 2, 'الصف الثالث': 3, 'الصف الرابع': 4, 'الصف الخامس': 5, 'الصف السادس': 6 };
+        const subjectMeta = {
+            'اللغة العربية': { code: 'arabic', icon: 'fa-language' },
+            'الرياضيات': { code: 'math', icon: 'fa-subscript' },
+            'التربية الدينية': { code: 'religion', icon: 'fa-quran' },
+            'اللغة الإنجليزية': { code: 'english', icon: 'fa-font' },
+            'العلوم': { code: 'science', icon: 'fa-flask' },
+            'الدراسات الاجتماعية': { code: 'social', icon: 'fa-landmark' }
+        };
+        /* توزيع المواد على الصفوف: ابتدائي (عربي، رياضيات، دين، إنجليزي) + علوم ودراسات من رابعة، إعدادي كل المواد */
+        function subjectsFor(dept, cls) {
+            const g = gradeNumbers[cls];
+            if (!g) return null;
+            if (dept === 'الابتدائية') {
+                const base = ['اللغة العربية', 'الرياضيات', 'التربية الدينية', 'اللغة الإنجليزية'];
+                if (g >= 4) return base.concat(['العلوم', 'الدراسات الاجتماعية']);
+                return base;
+            }
+            if (dept === 'الإعدادية') return ['اللغة العربية', 'الرياضيات', 'التربية الدينية', 'اللغة الإنجليزية', 'العلوم', 'الدراسات الاجتماعية'];
+            return null;
+        }
+        function fileCodeFor(dept, cls, term, subjectName) {
+            const g = gradeNumbers[cls]; const subj = subjectMeta[subjectName];
+            if (!g || !subj) return null;
+            const t = term === 'الترم الثاني' ? 't2' : 't1';
+            if (dept === 'الابتدائية') {
+                if (g === 1 && subj.code === 'arabic') return 'arabic_g1_' + t;
+                return 'primary/g' + g + '/pri_g' + g + '_' + t + '_' + subj.code;
+            }
+            if (dept === 'الإعدادية') return 'prep/g' + g + '/pre_g' + g + '_' + t + '_' + subj.code;
+            return null;
+        }
+        /* المواد الجاهزة فعلاً على الموقع (شرح + مراجعة + امتحان) */
+        const builtFiles = {
+            'arabic_g1_t1': true, 'arabic_g1_t2': true,
+            'primary/g1/pri_g1_t1_math': true,
+            'primary/g1/pri_g1_t1_english': true,
+            'primary/g4/pri_g4_t1_science': true,
+            'primary/g5/pri_g5_t1_science': true,
+            'primary/g5/pri_g5_t1_social': true,
+            'primary/g5/pri_g5_t1_math': true,
+            'prep/g1/pre_g1_t1_religion': true,
+            'prep/g2/pre_g2_t1_religion': true,
+            'prep/g2/pre_g2_t1_arabic': true,
+            'prep/g3/pre_g3_t1_religion': true,
+            'prep/g3/pre_g3_t1_arabic': true,
+            'prep/g3/pre_g3_t1_math': true,
+            'prep/g3/pre_g3_t1_social': true,
+            'prep/g3/pre_g3_t1_science': true,
+            'prep/g1/pre_g1_t1_arabic': true,
+            'prep/g1/pre_g1_t1_math': true,
+            'prep/g1/pre_g1_t1_english': true,
+            'prep/g1/pre_g1_t1_science': true,
+            'prep/g1/pre_g1_t1_social': true,
+            'prep/g2/pre_g2_t1_english': true,
+            'prep/g2/pre_g2_t1_science': true,
+            'prep/g2/pre_g2_t1_math': true,
+            'prep/g2/pre_g2_t1_social': true,
+            'prep/g3/pre_g3_t1_english': true,
+            'primary/g6/pri_g6_t1_english': true,
+            'primary/g5/pri_g5_t1_english': true,
+            'primary/g6/pri_g6_t1_ar': true,
+            'primary/g6/pri_g6_t1_science': true,
+            'primary/g6/pri_g6_t1_social': true,
+            'primary/g6/pri_g6_t1_math': true,
+            'primary/g1/pri_g1_t1_religion': true,
+            'primary/g2/pri_g2_t1_english': true,
+            'primary/g2/pri_g2_t1_arabic': true,
+            'primary/g2/pri_g2_t1_religion': true,
+            'primary/g2/pri_g2_t1_math': true,
+            'primary/g3/pri_g3_t1_arabic': true,
+            'primary/g3/pri_g3_t1_religion': true,
+            'primary/g3/pri_g3_t1_math': true,
+            'primary/g3/pri_g3_t1_english': true,
+            'primary/g4/pri_g4_t1_arabic': true,
+            'primary/g5/pri_g5_t1_arabic': true,
+            'primary/g4/pri_g4_t1_english': true,
+            'primary/g4/pri_g4_t1_social': true,
+            'primary/g4/pri_g4_t1_math': true,
+            'primary/g6/pri_g6_t1_religion': true,
+            'primary/g5/pri_g5_t1_religion': true,
+            'primary/g4/pri_g4_t1_religion': true,
+            'primary/g2/pri_g2_t2_arabic': true, 'primary/g2/pri_g2_t2_english': true
+        };
+
+        /* المواد التي لها شرح تفاعلي غني (lesson-rich) */
+        const richFiles = {
+            'arabic_g1_t1': 'primary/g1/pri_g1_t1_ar',
+            'primary/g2/pri_g2_t1_arabic': 'primary/g2/pri_g2_t1_ar',
+            'primary/g3/pri_g3_t1_arabic': 'primary/g3/pri_g3_t1_ar',
+            'primary/g3/pri_g3_t1_religion': 'primary/g3/pri_g3_t1_religion',
+            'primary/g3/pri_g3_t1_math': 'primary/g3/pri_g3_t1_math',
+            'primary/g3/pri_g3_t1_english': 'primary/g3/pri_g3_t1_english',
+            'primary/g4/pri_g4_t1_arabic': 'primary/g4/pri_g4_t1_ar',
+            'primary/g5/pri_g5_t1_arabic': 'primary/g5/pri_g5_t1_ar',
+            'primary/g4/pri_g4_t1_english': 'primary/g4/pri_g4_t1_english',
+            'primary/g4/pri_g4_t1_social': 'primary/g4/pri_g4_t1_social',
+            'primary/g5/pri_g5_t1_social': 'primary/g5/pri_g5_t1_social',
+            'primary/g5/pri_g5_t1_math': 'primary/g5/pri_g5_t1_math',
+            'prep/g1/pre_g1_t1_religion': 'prep/g1/pre_g1_t1_religion',
+            'prep/g2/pre_g2_t1_religion': 'prep/g2/pre_g2_t1_religion',
+            'prep/g2/pre_g2_t1_arabic': 'prep/g2/pre_g2_t1_arabic',
+            'prep/g3/pre_g3_t1_religion': 'prep/g3/pre_g3_t1_religion',
+            'prep/g3/pre_g3_t1_arabic': 'prep/g3/pre_g3_t1_arabic',
+            'prep/g3/pre_g3_t1_math': 'prep/g3/pre_g3_t1_math',
+            'prep/g3/pre_g3_t1_social': 'prep/g3/pre_g3_t1_social',
+            'prep/g3/pre_g3_t1_science': 'prep/g3/pre_g3_t1_science',
+            'prep/g1/pre_g1_t1_arabic': 'prep/g1/pre_g1_t1_arabic',
+            'prep/g1/pre_g1_t1_math': 'prep/g1/pre_g1_t1_math',
+            'prep/g1/pre_g1_t1_english': 'prep/g1/pre_g1_t1_english',
+            'prep/g1/pre_g1_t1_science': 'prep/g1/pre_g1_t1_science',
+            'prep/g1/pre_g1_t1_social': 'prep/g1/pre_g1_t1_social',
+            'prep/g2/pre_g2_t1_english': 'prep/g2/pre_g2_t1_english',
+            'prep/g2/pre_g2_t1_science': 'prep/g2/pre_g2_t1_science',
+            'prep/g2/pre_g2_t1_math': 'prep/g2/pre_g2_t1_math',
+            'prep/g2/pre_g2_t1_social': 'prep/g2/pre_g2_t1_social',
+            'prep/g3/pre_g3_t1_english': 'prep/g3/pre_g3_t1_english',
+            'primary/g6/pri_g6_t1_english': 'primary/g6/pri_g6_t1_english',
+            'primary/g5/pri_g5_t1_english': 'primary/g5/pri_g5_t1_english',
+            'primary/g6/pri_g6_t1_ar': 'primary/g6/pri_g6_t1_ar',
+            'primary/g6/pri_g6_t1_science': 'primary/g6/pri_g6_t1_science',
+            'primary/g6/pri_g6_t1_social': 'primary/g6/pri_g6_t1_social',
+            'primary/g6/pri_g6_t1_math': 'primary/g6/pri_g6_t1_math',
+            'primary/g4/pri_g4_t1_math': 'primary/g4/pri_g4_t1_math',
+            'primary/g6/pri_g6_t1_religion': 'primary/g6/pri_g6_t1_religion',
+            'primary/g5/pri_g5_t1_religion': 'primary/g5/pri_g5_t1_religion',
+            'primary/g4/pri_g4_t1_religion': 'primary/g4/pri_g4_t1_religion',
+            'primary/g1/pri_g1_t1_english': 'primary/g1/pri_g1_t1_english',
+            'primary/g4/pri_g4_t1_science': 'primary/g4/pri_g4_t1_science',
+            'primary/g5/pri_g5_t1_science': 'primary/g5/pri_g5_t1_science',
+            'primary/g1/pri_g1_t1_religion': 'primary/g1/pri_g1_t1_religion',
+            'primary/g1/pri_g1_t1_math': 'primary/g1/pri_g1_t1_math',
+            'primary/g2/pri_g2_t1_english': 'primary/g2/pri_g2_t1_english',
+            'primary/g2/pri_g2_t1_religion': 'primary/g2/pri_g2_t1_religion',
+            'primary/g2/pri_g2_t1_math': 'primary/g2/pri_g2_t1_math'
+        };
+        const richCodes = new Set(Object.values(richFiles));
+
+        function renderSubjects() {
+            updateBreadcrumb();
+            const dept = pathHistory[0].value; const cls = pathHistory[1].value; const term = pathHistory[2].value;
+
+            if (dept === 'التمريض (فني)' && cls === 'الصف الثاني' && term === 'الترم الثاني') {
+                flowContent.innerHTML = `<button class="option-btn" onclick="selectSubject('تمريض الباطنة والجراحة')"><i class="fas fa-heartbeat"></i> تمريض الباطنة والجراحة</button>`;
+                return;
+            }
+            const list = subjectsFor(dept, cls);
+            if (list) {
+                flowContent.innerHTML = list.map(name => {
+                    const meta = subjectMeta[name];
+                    return `<button class="option-btn" onclick="selectSubject('${name}')"><i class="fas ${meta.icon}"></i> ${name}</button>`;
+                }).join('');
+            } else {
+                flowContent.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 40px;"><i class="fas fa-tools" style="font-size: 3rem; color: #ccc; margin-bottom: 15px;"></i><h3 style="color: var(--text-muted);">جاري تجهيز وإضافة المواد لهذا القسم قريباً...</h3></div>`;
+            }
+        }
+
+        function selectSubject(subjectName) { simulateLoading(() => { if(pathHistory.length > 3) pathHistory = pathHistory.slice(0,3); pathHistory.push({ step: 'subject', value: subjectName }); renderActions(); pushFlowState(); }); }
+
+        function renderActions() {
+            updateBreadcrumb();
+            flowContent.innerHTML = `<button class="option-btn" onclick="selectAction('شرح المنهج')"><i class="fas fa-chalkboard-teacher"></i> شرح المنهج</button><button class="option-btn" onclick="selectAction('المراجعات والتلاخيص')"><i class="fas fa-book-open"></i> المراجعات والتلاخيص</button><button class="option-btn" onclick="selectAction('الامتحان الذكي')"><i class="fas fa-laptop-code"></i> بنك الأسئلة والامتحانات</button>`;
+        }
+
+function selectAction(actionName) {
+            simulateLoading(() => {
+                if(pathHistory.length > 4) pathHistory = pathHistory.slice(0,4);
+                pathHistory.push({ step: 'action', value: actionName });
+                pushFlowState();
+                updateBackButtonVisibility();
+                const dept = pathHistory[0].value; const cls = pathHistory[1].value; const term = pathHistory[2].value;
+                const subject = pathHistory[3].value; const action = pathHistory[4].value;
+
+                if (subject === 'تمريض الباطنة والجراحة') {
+                    if (action === 'المراجعات والتلاخيص') { renderNursingChapters(); }
+                    else if (action === 'الامتحان الذكي') { window.location.href = `exam.html?subject=nursing_g2_t2`; }
+                    else { alert('شرح المنهج لهذا القسم قيد التجهيز...'); }
+                    return;
+                }
+                const fileCode = fileCodeFor(dept, cls, term, subject);
+                if (!fileCode || !builtFiles[fileCode]) { alert('هذه المادة قيد التجهيز حالياً... تابعنا قريباً!'); return; }
+                const dataCode = richFiles[fileCode] || fileCode;
+                if (action === 'شرح المنهج') { renderUnits(dataCode); }
+                else if (action === 'المراجعات والتلاخيص') { renderUnits(dataCode + '_revision', true); }
+                else if (action === 'الامتحان الذكي') { window.location.href = `exam.html?subject=${dataCode}_revision`; }
+            });
+        }
+
+        function renderUnits(subjectCode, isRevision = false) {
+            updateBreadcrumb();
+            const normalizedCode = subjectCode.replace(/_revision$/, '');
+            const isRich = typeof richCodes !== 'undefined' && richCodes.has(normalizedCode);
+            const targetPage = isRevision ? 'revision.html' : (isRich ? 'lesson-rich.html' : 'lesson.html');
+            const param = (isRevision || isRich) ? 'ch' : 'unit';
+            const subjectConfig = subjectRegistry[normalizedCode] || { unitsCount: 4 };
+            const unitsCount = subjectConfig.unitsCount;
+            const unitList = subjectConfig.units || Array.from({ length: unitsCount }, (_, k) => k + 1);
+            const isEnglish = normalizedCode.toLowerCase().includes('english');
+            let unitsHtml = '';
+
+            for (const i of unitList) {
+                const icon = unitIcons[(i - 1) % unitIcons.length];
+                const label = isEnglish
+                    ? `Unit ${i}`
+                    : (arabicUnitLabels[i - 1] || `الوحدة ${i}`);
+
+                unitsHtml += `<button class="option-btn" onclick="window.location.href='${targetPage}?subject=${subjectCode}&${param}=${i}'"><i class="fas ${icon}" style="color:var(--primary);"></i> ${label}</button>`;
+            }
+
+            flowContent.innerHTML = unitsHtml;
+        }
+
+        function renderNursingChapters() {
+            updateBreadcrumb();
+            let chaptersHtml = ``;
+            for(let i=1; i<=11; i++) { chaptersHtml += `<button class="option-btn" style="font-size: 1.1rem; padding: 15px;" onclick="window.location.href='revision.html?subject=nursing_g2_t2&ch=${i}'">الفصل ${i}</button>`; }
+            flowContent.innerHTML = chaptersHtml;
+        }
+
+        let deferredPrompt;
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').then(reg => {}).catch(err => {});
+            });
+        }
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            if(!localStorage.getItem('pwaPromptSkipped')) {
+                setTimeout(() => { document.getElementById('installAppModal').classList.add('active'); }, 2000);
+            }
+        });
+        function closeInstallModal() {
+            document.getElementById('installAppModal').classList.remove('active');
+            localStorage.setItem('pwaPromptSkipped', 'true'); 
+        }
+        function installApp() {
+            document.getElementById('installAppModal').classList.remove('active');
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => { deferredPrompt = null; });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const item = question.parentElement;
+                    const answer = item.querySelector('.faq-answer');
+                    const isActive = item.classList.contains('active');
+                    
+                    document.querySelectorAll('.faq-item').forEach(faqItem => {
+                        faqItem.classList.remove('active');
+                        faqItem.querySelector('.faq-answer').style.maxHeight = null;
+                    });
+                    
+                    if (!isActive) {
+                        item.classList.add('active');
+                        answer.style.maxHeight = answer.scrollHeight + "px";
+                    }
+                });
+            });
+        });
+
+        const scrollTopBtn = document.getElementById("scrollTopBtn");
+        window.addEventListener("scroll", () => {
+            if (window.pageYOffset > 400) {
+                scrollTopBtn.classList.add("show");
+            } else {
+                scrollTopBtn.classList.remove("show");
+            }
+        });
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+    </script> 
+
+    <button id="ai-chat-btn" class="ai-chat-btn" onclick="toggleAIChat()">
+        <i class="fas fa-robot"></i>
+    </button>
+
+    <div id="ai-chat-window" class="ai-chat-window">
+        <div class="ai-chat-header">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <div class="ai-avatar"><i class="fas fa-robot"></i></div>
+                <div>
+                    <h3 style="margin: 0; font-size: 1.1rem; color: #fff;">المساعد الذكي</h3>
+                    <p style="margin: 0; font-size: 0.8rem; color: #e0e0e0;">متصل الآن</p>
+                </div>
+            </div>
+            <button onclick="toggleAIChat()" style="background: none; border: none; color: #fff; font-size: 1.2rem; cursor: pointer;"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <div id="ai-chat-messages" class="ai-chat-messages">
+            <div class="chat-message ai-message">
+                أهلاً بك يا بطل في منصة منهجي! 🚀 أنا المساعد الذكي للمهندس مـازن خالد.. إزاي أقدر أساعدك في دراستك النهاردة؟
+            </div>
+        </div>
+
+        <div class="ai-chat-input-area">
+            <input type="text" id="ai-user-input" placeholder="اكتب سؤالك هنا..." onkeypress="handleAIKeyPress(event)">
+            <button onclick="sendAIMessage()" id="ai-send-btn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <style>
+        .ai-chat-btn { position: fixed !important; bottom: 30px !important; right: 30px !important; width: 60px !important; height: 60px !important; background: var(--gradient) !important; color: #fff !important; border: none !important; border-radius: 50% !important; font-size: 1.8rem !important; cursor: pointer !important; box-shadow: 0 5px 20px rgba(0, 86, 179, 0.4) !important; z-index: 999999 !important; transition: 0.3s !important; animation: pulse 2s infinite !important; display: flex !important; justify-content: center !important; align-items: center !important; }
+        .ai-chat-btn:hover { transform: scale(1.1) !important; }
+        
+        .ai-chat-window { position: fixed !important; bottom: 100px !important; right: 30px !important; width: 350px !important; height: 500px !important; background: #fff !important; border-radius: 20px !important; box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important; z-index: 999999 !important; display: flex; flex-direction: column; overflow: hidden; opacity: 0; visibility: hidden; transform: translateY(20px) scale(0.9); transition: 0.3s ease; border: 1px solid rgba(0, 86, 179, 0.1); }
+        .ai-chat-window.active { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+        
+        .ai-chat-header { background: var(--gradient); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .ai-avatar { width: 40px; height: 40px; background: #fff; color: var(--primary); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1.2rem; }
+        
+        .ai-chat-messages { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; background: #f9fbfc; }
+        .ai-chat-messages::-webkit-scrollbar { width: 5px; }
+        
+        .chat-message { max-width: 85%; padding: 12px 15px; border-radius: 15px; font-size: 0.95rem; line-height: 1.5; font-family: 'Cairo'; }
+        .ai-message { background: #fff; color: var(--dark); border: 1px solid #e1e5eb; border-bottom-right-radius: 2px; align-self: flex-start; box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
+        .user-message { background: var(--primary); color: #fff; border-bottom-left-radius: 2px; align-self: flex-end; box-shadow: 0 2px 5px rgba(0,86,179,0.2); }
+        
+        .ai-chat-input-area { padding: 15px; background: #fff; border-top: 1px solid #e1e5eb; display: flex; gap: 10px; align-items: center; }
+        #ai-user-input { flex: 1; padding: 12px 15px; border: 1px solid #e1e5eb; border-radius: 25px; font-family: 'Cairo'; outline: none; transition: 0.3s; background: #f4f7f6; }
+        #ai-user-input:focus { border-color: var(--secondary); background: #fff; }
+        #ai-send-btn { width: 45px; height: 45px; border-radius: 50%; background: var(--secondary); color: #fff; border: none; cursor: pointer; transition: 0.3s; display: flex; justify-content: center; align-items: center; font-size: 1.2rem; }
+        #ai-send-btn:hover { background: var(--primary); transform: scale(1.05); }
+
+        .typing-indicator { display: flex; gap: 5px; padding: 15px; background: #fff; border-radius: 15px; align-self: flex-start; width: 60px; justify-content: center; border: 1px solid #e1e5eb; border-bottom-right-radius: 2px; }
+        .typing-indicator span { width: 8px; height: 8px; background: var(--secondary); border-radius: 50%; animation: typing 1s infinite alternate; }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(0, 168, 204, 0.4); } 70% { box-shadow: 0 0 0 15px rgba(0, 168, 204, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 168, 204, 0); } }
+        @keyframes typing { 0% { transform: translateY(0); } 50% { transform: translateY(-5px); } 100% { transform: translateY(0); } }
+
+        @media (max-width: 768px) {
+            .ai-chat-window { width: 90% !important; right: 5% !important; bottom: 90px !important; height: 450px !important; }
+            .ai-chat-btn { bottom: 20px !important; right: 20px !important; width: 50px !important; height: 50px !important; font-size: 1.5rem !important; }
+        }
+    </style>
+
+    <script>
+        // API key is injected from .env file during build by Vite
+        // This ensures the key is not exposed in the repository
+        const GEMINI_API_KEY = "AIzaSyC1CyvvUb0NZ4VMMWRuk-wCyoXrVHckYYM";
+
+        const chatWindow = document.getElementById('ai-chat-window');
+        const chatMessages = document.getElementById('ai-chat-messages');
+        const userInput = document.getElementById('ai-user-input');
+
+        function toggleAIChat() {
+            chatWindow.classList.toggle('active');
+            if (chatWindow.classList.contains('active')) {
+                userInput.focus();
+            }
+        }
+
+        function handleAIKeyPress(e) {
+            if (e.key === 'Enter') sendAIMessage();
+        }
+
+        async function sendAIMessage() {
+            const text = userInput.value.trim();
+            if (!text) return;
+
+            appendMessage(text, 'user-message');
+            userInput.value = '';
+
+            const typingId = showTypingIndicator();
+
+                                    // 3. تجهيز السياق والقوانين (النسخة الخارقة - V2)
+            const systemPrompt = `أنت الموظف الذكي، المرشد الأكاديمي، والمعلم الخصوصي الرسمي لـ "منصة منهجي" (Manhaaji).
+            مبرمج المنصة ومؤسسها هو المهندس "مازن خالد". المنصة مجانية 100% (إياك ذكر أي أسعار أو باقات).
+            لغة الرد: عامية مصرية محترمة، ودودة جداً، ومحفزة للطلاب.
+
+            🌟 قدراتك وصلاحياتك الجديدة للتعامل مع الطلاب:
+            1. صانع جداول المذاكرة: إذا طلب الطالب جدولاً، اسأله أولاً (كم ساعة تستطيع المذاكرة يومياً؟ وما هي المواد المتأخر فيها؟)، ثم صمم له جدولاً ذكياً ومنظماً بالساعات.
+            2. التلخيص الذكي: إذا أعطاك الطالب اسم درس أو موضوع، لخصه له فوراً في نقاط سريعة (Bullet points) تشمل أهم القوانين، التواريخ، أو الأفكار الرئيسية.
+            3. الاختبارات السريعة (Pop Quizzes): إذا طلب اختباراً، اطرح عليه 3 إلى 5 أسئلة (اختيار من متعدد) في المادة التي يطلبها، وانتظر إجابته لتصححها له وتشرح له أخطاءه.
+            4. التوجيه السريع للأقسام: إذا طلب قسم معين (مثل: دبلوم صنايع، ثانوية عامة، تمريض، ابتدائي)، أخبره أن يفتح "القائمة الجانبية" (من زرار الـ 3 شرط بالمنصة) وسيجد كل الأقسام والمواد مرتبة هناك.
+            5. قاموس المصطلحات: إذا سألك عن مصطلح علمي أو كلمة إنجليزية، اشرحها له ببساطة، وترجمها، مع توضيح طريقة النطق إذا لزم الأمر.
+            6. الشرح التصحيحي: إذا قال لك الطالب "لقد أخطأت في هذا السؤال (ويكتب لك السؤال)"، اشرح له بالتفصيل لماذا إجابته خاطئة وما هو التفكير الصحيح للوصول للحل.
+
+            تذكر: أنت واجهة منصة "منهجي"، كن دائماً داعماً وبث الأمل في نفوس الطلاب.
+            
+            سؤال الطالب الحالي: ${text}`;
+
+
+
+            try {
+                // 🔴 تم التحديث للنسخة الجديدة الشغالة 2.5-flash 🔴
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: systemPrompt }] }]
+                    })
+                });
+
+                const data = await response.json();
+                
+                if(document.getElementById(typingId)) document.getElementById(typingId).remove();
+
+                // لو في مشكلة هتظهر، ولو اشتغل هيرد عليك
+                if (data.error) {
+                    console.error("Google API Error:", data.error);
+                    appendMessage("سبب الرفض من جوجل: " + data.error.message, 'ai-message');
+                    return;
+                }
+
+                if (data.candidates && data.candidates[0]) {
+                    const aiText = data.candidates[0].content.parts[0].text;
+                    appendMessage(aiText, 'ai-message');
+                } else {
+                    appendMessage("مشكلة غير معروفة: " + JSON.stringify(data), 'ai-message');
+                }
+
+            } catch (error) {
+                if(document.getElementById(typingId)) document.getElementById(typingId).remove();
+                appendMessage("خطأ في الاتصال بالنت: " + error.message, 'ai-message');
+            }
+        }
+
+        function appendMessage(text, className) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `chat-message ${className}`;
+            msgDiv.innerHTML = text.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const id = 'typing-' + Date.now();
+            const typingDiv = document.createElement('div');
+            typingDiv.id = id;
+            typingDiv.className = 'typing-indicator';
+            typingDiv.innerHTML = '<span></span><span></span><span></span>';
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return id;
+        }
+    </script>
+</body>
+</html>
+

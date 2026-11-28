@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الامتحانات الذكية | منصة منهجي</title>
+    <meta name="description" content="تدرب على أحدث الامتحانات التفاعلية بنظام التقييم الجديد">
+    <link rel="icon" type="image/png" href="images/logo.webp">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root { --primary: #0056b3; --secondary: #00a8cc; --accent: #ff6b6b; --dark: #2c3e50; --light: #f4f7f6; --white: #ffffff; --success: #28a745; --danger: #dc3545; --warning: #ffc107; --gold: #ffd700; --gradient: linear-gradient(135deg, #0056b3, #00a8cc); }
+        body { font-family: 'Cairo', sans-serif; background-color: var(--light); margin: 0; padding: 0; color: var(--dark); overflow-x: hidden; }
+        
+        /* ---------------- الهيدر ---------------- */
+        header { background: var(--white); padding: 15px 5%; box-shadow: 0 4px 10px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; }
+        .logo-area { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .custom-logo { width: 85px; height: 85px; object-fit: contain; margin-left: 5px; }
+        .logo-text h1 { font-family: 'Poppins', sans-serif; font-size: 1.5rem; color: var(--primary); margin: 0;}
+        .timer-box { background: var(--danger); color: var(--white); padding: 8px 20px; border-radius: 25px; font-size: 1.2rem; font-weight: 700; font-family: 'Poppins', sans-serif; display: flex; align-items: center; gap: 10px; box-shadow: 0 4px 10px rgba(220,53,69,0.3); transition: 0.3s; }
+        .timer-box.safe { background: var(--success); box-shadow: 0 4px 10px rgba(40,167,69,0.3); }
+
+        .global-back-btn {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--secondary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            margin-left: 15px;
+            padding: 0;
+            order: -1;
+        }
+        .global-back-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0,86,179,0.2);
+        }
+        .global-back-btn:active { transform: scale(0.95); }
+
+        @media (max-width: 768px) {
+            .global-back-btn { width: 36px; height: 36px; font-size: 1rem; margin-left: 10px; }
+        }
+
+        .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+        
+        /* ---------------- الشاشات ---------------- */
+        .screen { display: none; animation: fadeIn 0.5s ease; }
+        .screen.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* شاشة الدخول */
+        .welcome-card { background: var(--white); padding: 40px; border-radius: 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-top: 5px solid var(--primary); }
+        .welcome-card i { font-size: 4rem; color: var(--secondary); margin-bottom: 20px; }
+        .welcome-card input, .welcome-card select { width: 100%; max-width: 400px; padding: 15px; margin: 10px auto; border: 2px solid #eee; border-radius: 10px; font-family: 'Cairo'; font-size: 1.1rem; text-align: center; transition: 0.3s; display: block; }
+        .welcome-card input:focus, .welcome-card select:focus { border-color: var(--primary); outline: none; }
+        .btn-start { background: var(--gradient); color: white; border: none; padding: 15px 40px; font-size: 1.2rem; font-family: 'Cairo'; font-weight: 700; border-radius: 30px; cursor: pointer; transition: 0.3s; box-shadow: 0 10px 20px rgba(0,86,179,0.3); margin-top: 15px; }
+        
+        /* شاشة الامتحان */
+        .exam-header { text-align: center; margin-bottom: 30px; }
+        .progress-bar { width: 100%; height: 10px; background: #ddd; border-radius: 5px; margin-bottom: 30px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--success); width: 0%; transition: width 1s linear; }
+        
+        .question-card { background: var(--white); padding: 25px; border-radius: 15px; margin-bottom: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); position: relative; border-right: 5px solid var(--secondary); transition: 0.3s; }
+        .question-card.unanswered { border-color: var(--danger); box-shadow: 0 0 15px rgba(220,53,69,0.2); }
+        .question-card.skipped { opacity: 0.6; border-right-color: #aaa; background: #f9f9f9; }
+        
+        .q-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .q-num { background: var(--secondary); color: white; padding: 5px 15px; border-radius: 20px; font-weight: 700; font-family: 'Poppins'; }
+        .q-points { font-size: 0.9rem; color: var(--text-muted); font-weight: 700; background: #eee; padding: 3px 10px; border-radius: 10px; }
+        .q-text { font-size: 1.3rem; font-weight: 700; margin-bottom: 20px; color: var(--dark); line-height: 1.6; }
+        .eng-text-q { font-family: 'Poppins', sans-serif; direction: ltr; text-align: left; color: var(--primary); margin-bottom: 5px; }
+        
+        .options-grid { display: grid; gap: 15px; }
+        .option-lbl { background: var(--light); padding: 15px 20px; border-radius: 10px; border: 2px solid #eee; cursor: pointer; transition: 0.3s; font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; gap: 15px; }
+        .option-lbl input { width: 20px; height: 20px; accent-color: var(--primary); }
+        .text-answer { width: 100%; padding: 15px; border: 2px solid #eee; border-radius: 10px; font-family: 'Cairo'; font-size: 1.1rem; resize: vertical; min-height: 100px; }
+        
+        .btn-skip { background: var(--warning); color: #333; border: none; padding: 8px 20px; font-size: 0.95rem; font-family: 'Cairo'; font-weight: 700; border-radius: 8px; cursor: pointer; margin-top: 15px; transition: 0.3s; }
+        .btn-skip:hover { background: #e0a800; }
+        .btn-submit { background: var(--danger); width: 100%; color: white; border: none; padding: 15px; font-size: 1.3rem; font-family: 'Cairo'; font-weight: 700; border-radius: 15px; cursor: pointer; transition: 0.3s; margin-top: 20px; box-shadow: 0 10px 20px rgba(220,53,69,0.3); }
+
+        /* شاشة النتيجة */
+        .result-card { background: var(--white); padding: 40px; border-radius: 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-bottom: 30px; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; border: 10px solid var(--light); margin: 0 auto 20px; display: flex; justify-content: center; align-items: center; font-size: 3rem; font-weight: 800; font-family: 'Poppins'; color: var(--primary); }
+        
+        /* ---------------- الشهادة ---------------- */
+        .certificate-wrapper { display: none; }
+        .certificate { width: 297mm; height: 210mm; padding: 40px; background: #fffcf5; position: relative; text-align: center; box-sizing: border-box; margin: 0 auto; border: 20px solid var(--primary); outline: 5px solid var(--gold); outline-offset: -15px; background-image: radial-gradient(#eee 1px, transparent 1px); background-size: 20px 20px; }
+        .cert-header { color: var(--primary); font-size: 3.5rem; font-weight: 800; margin-top: 20px; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.1); }
+        .cert-logo { font-size: 4rem; color: var(--gold); margin-bottom: 10px; }
+        .cert-body { font-size: 1.8rem; color: #333; line-height: 2; margin: 30px 0; font-weight: 600; }
+        .student-name-display { font-size: 3rem; color: var(--danger); font-weight: 800; margin: 20px 0; border-bottom: 3px dashed var(--gold); display: inline-block; padding: 0 40px; }
+        .cert-footer { display: flex; justify-content: space-around; margin-top: 60px; font-weight: 800; font-size: 1.4rem; color: var(--primary); }
+        
+        /* ---------------- المراجعة والمودال ---------------- */
+        .review-card { background: var(--white); padding: 20px; border-radius: 10px; margin-bottom: 15px; border-right: 5px solid #ccc; box-shadow: 0 3px 10px rgba(0,0,0,0.05); text-align: right; }
+        .review-card.correct { border-right-color: var(--success); background: #f8fff9; }
+        .review-card.wrong { border-right-color: var(--danger); background: #fff8f8; }
+        .model-answer { background: #e9ecef; padding: 10px; border-radius: 8px; margin-top: 10px; font-weight: 600; font-size: 0.95rem; }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 4000; display: none; justify-content: center; align-items: center; opacity: 0; transition: 0.3s; }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .modal-box { background: var(--white); padding: 40px; border-radius: 20px; text-align: center; max-width: 450px; transform: scale(0.8); transition: 0.3s; position: relative; }
+        .modal-overlay.active .modal-box { transform: scale(1); }
+        .close-modal-icon { position: absolute; top: 15px; left: 15px; font-size: 1.5rem; color: #aaa; cursor: pointer; }
+        
+        .action-buttons { display: flex; gap: 15px; justify-content: center; margin-top: 30px; flex-wrap: wrap; }
+        .btn-action { padding: 12px 25px; border-radius: 10px; font-family: 'Cairo'; font-weight: 700; font-size: 1.1rem; cursor: pointer; transition: 0.3s; border: none; color: white; display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1; min-width: 200px; }
+        
+        #loader { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.9); z-index: 5000; justify-content: center; align-items: center; flex-direction: column; }
+        .spinner { width: 60px; height: 60px; border: 6px solid var(--light); border-top: 6px solid var(--primary); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 15px; }
+        
+        /* Interactive Exam Matching UI */
+        .match-exam-wrapper { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 4px solid var(--primary); margin-bottom: 25px; }
+        .match-container { position: relative; display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; justify-content: space-between !important; gap: 30px !important; width: 100% !important; margin: 20px 0; min-height: 200px; user-select: none; }
+        .match-svg-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: visible; }
+        .match-col { display: flex; flex-direction: column; gap: 15px; flex: 1; min-width: 45%; max-width: 48%; z-index: 2; }
+        .match-box { border: 2px solid #e0e0e0; padding: 10px; border-radius: 8px; display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 0.95rem; background: #fff; z-index: 2; position: relative; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); min-height: 50px; cursor: pointer; white-space: normal; }
+        .match-badge { background: #eef5fc; color: var(--primary); min-width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 6px; font-weight: 900; font-size: 0.9rem; flex-shrink: 0; transition: 0.3s; }
+
+        /* Interactive States */
+        .match-box:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.08); }
+        .match-box.active-pulse { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(0, 86, 179, 0.2); animation: pulse 1.5s infinite; }
+        .match-box.error-shake { border-color: #ff4d4d !important; animation: shake 0.4s; background: rgba(255, 77, 77, 0.1) !important; }
+
+        .match-line { stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: drawMatchLine 1.5s forwards ease-in-out; }
+        @keyframes drawMatchLine { to { stroke-dashoffset: 0; } }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.02); } 100% { transform: scale(1); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-5px); } }
+
+        /* === MOBILE FIXES FOR MATCHING UI === */
+        @media (max-width: 768px) {
+            .match-container {
+                gap: 25px !important;
+            }
+            .match-col {
+                min-width: 48%;
+                max-width: 45% !important;
+            }
+            .match-box, .match-item, .match-btn {
+                flex-direction: row !important;
+                padding: 5px 8px !important;
+                min-height: 60px !important;
+                gap: 6px !important;
+                justify-content: flex-start !important;
+                align-items: center !important;
+                text-align: right !important;
+            }
+            .match-box span {
+                font-size: 0.78rem !important;
+                line-height: 1.3 !important;
+                display: block;
+                text-align: right !important;
+            }
+            .match-badge {
+                flex-shrink: 0 !important;
+                margin: 0 !important;
+                width: 22px !important;
+                height: 22px !important;
+                font-size: 0.75rem !important;
+            }
+        }
+        /* Global Smart Back Button - Appended Safely */
+        .global-back-btn {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--secondary);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            padding: 0;
+        }
+        .global-back-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            transform: scale(1.05);
+        }
+        /* Zero-Impact Floating Back Button */
+        header {
+            position: relative !important;
+            padding-right: 55px !important; /* Creates safe space for the absolute button without squishing flex items */
+        }
+        .global-back-btn {
+            position: absolute !important;
+            right: 15px; /* RTL right side */
+            top: 50%;
+            transform: translateY(-50%);
+            background: #fff;
+            color: var(--primary, #0056b3);
+            border: 2px solid var(--primary, #0056b3);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            transition: 0.3s;
+            padding: 0;
+        }
+        .global-back-btn:hover {
+            background: var(--primary, #0056b3);
+            color: #fff;
+        }
+        @media (max-width: 768px) {
+            .global-back-btn { right: 10px; width: 32px; height: 32px; font-size: 0.9rem; }
+            header { padding-right: 45px !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader"><div class="spinner"></div><h2 style="font-family: 'Cairo'; color: var(--primary);">جاري التحميل...</h2></div>
+
+    <header>
+        <button id="globalBackBtn" class="global-back-btn" onclick="handleGlobalBack()" title="رجوع">
+            <i class="fas fa-arrow-right"></i>
+        </button>
+        <a href="index.html" class="logo-area">
+            <img src="images/logo.webp" alt="شعار منهجي" class="custom-logo">
+            <div class="logo-text"><h1>Manhaaji</h1></div>
+        </a>
+        <div class="timer-box safe" id="timerDisplay">
+            <i class="fas fa-clock"></i> <span id="timeText">20:00</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="screen active" id="introScreen">
+            <div class="welcome-card">
+                <i class="fas fa-user-graduate"></i>
+                <h2 id="examTitle">امتحان شامل</h2>
+                <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 5px;">أدخل اسمك الثلاثي وحدد نوع الامتحان</p>
+                <input type="text" id="studentName" placeholder="الاسم الثلاثي..." autocomplete="off">
+                <select id="examScope">
+                    <option value="all">امتحان شامل (المنهج كامل)</option>
+                    </select>
+                <button class="btn-start" onclick="initExam()">ابدأ الامتحان <i class="fas fa-play"></i></button>
+            </div>
+        </div>
+
+        <div class="screen" id="examScreen">
+            <div class="exam-header">
+                <h2 id="examSubjectTitle">جاري التحميل...</h2>
+                <p style="color: var(--danger); font-weight: 600;">يجب الإجابة على جميع الأسئلة أو الضغط على "لا أعلم"</p>
+                <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+            </div>
+            <form id="examForm">
+                <div id="questionsContainer"></div>
+                
+                <div class="question-card" id="prophetCard" style="border-right-color: var(--gold); background: #fffcf5;">
+                    <div class="q-header">
+                        <span class="q-num" style="background: var(--gold); color: #333;"><i class="fas fa-star"></i> سؤال الختام</span>
+                    </div>
+                    <div class="q-text" style="color: var(--primary); text-align: center; font-size: 1.5rem;">هل صليت على رسول الله محمد عليه أفضل الصلاة والسلام اليوم؟</div>
+                    <div class="options-grid" style="grid-template-columns: 1fr 1fr;">
+                        <label class="option-lbl" style="justify-content: center;"><input type="radio" name="prophet" value="true"> نعم</label>
+                        <label class="option-lbl" style="justify-content: center;"><input type="radio" name="prophet" value="false" onchange="handleProphetModal()"> لا</label>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-submit" onclick="validateAndSubmit()">تسليم الإجابات <i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+
+        <div class="screen" id="resultScreen">
+            <div class="result-card">
+                <h2 id="resultMessage" style="margin-bottom: 20px; font-size: 2rem;"></h2>
+                <div class="score-circle" id="scoreCircle">0</div>
+                <p id="scoreText" style="font-size: 1.2rem; font-weight: 600;"></p>
+                
+                <div class="action-buttons">
+                    <button class="btn-action" style="background: var(--secondary);" onclick="retryExam()"><i class="fas fa-redo"></i> إعادة الامتحان</button>
+                    <button class="btn-action" style="background: var(--dark);" onclick="goStudy()"><i class="fas fa-book-reader"></i> ارجع ذاكر</button>
+                    <button class="btn-action" id="certBtn" style="background: var(--gold); color: #333; display: none;" onclick="downloadCertificate()"><i class="fas fa-file-download"></i> تحميل الشهادة</button>
+                    <button class="btn-action" style="background: var(--primary);" onclick="window.location.href='index.html'"><i class="fas fa-home"></i> الرئيسية</button>
+                </div>
+            </div>
+            <div id="reviewContainer"></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="sessionConflictModal">
+        <div class="modal-box">
+            <i class="fas fa-exclamation-triangle" style="font-size: 4rem; color: var(--danger); margin-bottom: 15px;"></i>
+            <h2 style="color: var(--dark);">امتحان قيد التشغيل!</h2>
+            <p style="color: #666; margin-bottom: 20px; line-height:1.6;">لديك جلسة امتحان سابقة لم تنتهِ بعد والوقت لا يزال يُحسب في مادة:<br><strong id="conflictSubjectName" style="color: var(--primary); font-size:1.2rem;"></strong></p>
+            <div style="display:flex; gap:10px; flex-direction:column;">
+                <button class="btn-action" style="background: var(--primary); justify-content:center;" onclick="returnToOldExam()">العودة للامتحان السابق <i class="fas fa-undo"></i></button>
+                <button class="btn-action" style="background: var(--danger); justify-content:center;" onclick="cancelOldAndStartNew()">إلغاء السابق وبدء الجديد <i class="fas fa-times"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="validationModal">
+        <div class="modal-box">
+            <i class="fas fa-times close-modal-icon" onclick="closeValidationModal()"></i>
+            <i class="fas fa-exclamation-circle" style="font-size: 4rem; color: var(--warning); margin-bottom: 15px;"></i>
+            <h2 style="color: var(--dark);">تنبيه!</h2>
+            <p style="color: #666; margin-bottom: 20px;">يوجد أسئلة لم تقم بالإجابة عليها.<br>يرجى إكمال الإجابات (المحددة بالأحمر) أو الضغط على "لا أعلم".</p>
+            <button class="btn-action" style="background: var(--warning); color: #333; width: 100%; justify-content: center;" onclick="closeValidationModal()">حسناً، سأكمل الإجابة</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="prophetModal">
+        <div class="modal-box">
+            <i class="fas fa-times close-modal-icon" onclick="closeProphetModal()"></i>
+            <i class="fas fa-heart" style="font-size: 4rem; color: var(--danger); margin-bottom: 15px;"></i>
+            <h2 style="color: var(--primary);">صَلِّ على رسول الله محمد ﷺ</h2>
+            <p style="color: #666; margin-bottom: 20px;">من صلى علي صلاة صلى الله عليه بها عشراً.</p>
+            <button class="btn-action" style="background: var(--success); width: 100%; justify-content: center;" onclick="closeProphetModal()">تمت الصلاة (نعم)</button>
+        </div>
+    </div>
+
+    <div style="display:none;">
+        <div id="certWrapper" style="width: 297mm; height: 210mm;">
+            <div class="certificate" id="certificateElement">
+                <i class="fas fa-graduation-cap cert-logo"></i>
+                <div class="cert-header">شَهَادَةُ تَفَوُّقٍ وَتَقْدِير</div>
+                <div class="cert-body">
+                    يَسُرُّ إِدَارَة مَنَصَّة <strong>(Manhaaji)</strong> التَّعْلِيمِيَّة أَنْ تَمْنَحَ هَذِهِ الشَّهَادَةَ لِلطَّالِبِ/ـة الْمُتَمَيِّز:<br>
+                    <span class="student-name-display" id="certStudentName">مازن خالد</span><br>
+                    لِتَفَوُّقِهِ وَحُصُولِهِ عَلَى الدَّرَجَةِ النِّهَائِيَّةِ فِي امْتِحَان <strong><span id="certSubject">اللغة العربية</span></strong><br>
+                    بِمَجْمُوع دَرَجَات <strong><span id="certScore" style="color: var(--danger);">50/50</span></strong>. نَتَمَنَّى لَهُ دَوَامَ النَّجَاح.
+                </div>
+                <div class="cert-footer">
+                    <div style="border-top: 2px solid var(--primary); padding-top: 10px; width: 250px;">التاريخ: <span id="certDate"></span></div>
+                    <div style="border-top: 2px solid var(--primary); padding-top: 10px; width: 250px;">التوقيع: إدارة المنصة</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global Matching State Manager
+        window.examMatchingState = {};
+
+        window.handleMatchClick = function(box) {
+            const container = box.closest('.match-container');
+            const qid = container.id;
+            const isLetter = box.classList.contains('right-item'); // Letters: أ, ب, ج (right-item on RTL layout)
+            const itemId = box.dataset.id;
+
+            if (!window.examMatchingState[qid]) {
+                window.examMatchingState[qid] = { links: {}, activeLetter: null, colors: ['#0056b3', '#00a8cc', '#28a745', '#6610f2', '#ff9800', '#e91e63'] };
+            }
+            const state = window.examMatchingState[qid];
+
+            if (isLetter) {
+                // Clicking a LETTER (right-item, visually on the RIGHT in RTL)
+                // If this letter is already linked -> UNLINK IT
+                if (state.links[itemId]) {
+                    delete state.links[itemId];
+                    state.activeLetter = null;
+                    redrawExamLines(container, state);
+                    return;
+                }
+                
+                // Deselect previous active letter if any
+                if (state.activeLetter) {
+                    container.querySelector(`.right-item[data-id="${state.activeLetter}"]`).classList.remove('active-pulse');
+                }
+                
+                // Select new letter
+                if (state.activeLetter !== itemId) {
+                    state.activeLetter = itemId;
+                    box.classList.add('active-pulse');
+                } else {
+                    state.activeLetter = null; // toggle off
+                }
+            } else {
+                // Clicking a NUMBER (left-item, visually on the LEFT in RTL)
+                // Must have selected a letter first
+                if (!state.activeLetter) return;
+
+                // Check if this number is already linked to another letter
+                const alreadyLinkedTo = Object.keys(state.links).find(key => state.links[key] === itemId);
+                if (alreadyLinkedTo) {
+                    // ERROR: Show red shake
+                    box.classList.add('error-shake');
+                    setTimeout(() => box.classList.remove('error-shake'), 400);
+                    return;
+                }
+
+                // Create Link: Letter -> Number
+                state.links[state.activeLetter] = itemId;
+                container.querySelector(`.right-item[data-id="${state.activeLetter}"]`).classList.remove('active-pulse');
+                state.activeLetter = null;
+                
+                redrawExamLines(container, state);
+            }
+        };
+
+        window.redrawExamLines = function(container, state) {
+            const svg = container.querySelector('.match-svg-layer');
+            svg.innerHTML = '';
+            const cRect = container.getBoundingClientRect();
+            
+            // Reset all boxes to default style
+            container.querySelectorAll('.match-box').forEach(b => {
+                b.style.borderColor = ''; b.style.backgroundColor = '';
+                const badge = b.querySelector('.match-badge');
+                badge.style.backgroundColor = ''; badge.style.color = '';
+            });
+
+            let colorIdx = 0;
+            const hiddenInput = document.getElementById('input_' + container.id);
+            hiddenInput.value = JSON.stringify(state.links); // Update hidden input for grading
+
+            for (const [letterId, numberId] of Object.entries(state.links)) {
+                const boxLetter = container.querySelector(`.right-item[data-id=\"${letterId}\"]`);
+                const boxNumber = container.querySelector(`.left-item[data-id=\"${numberId}\"]`);
+                
+                if (boxLetter && boxNumber) {
+                    const color = state.colors[colorIdx % state.colors.length];
+                    
+                    // Apply colors to both boxes
+                    [boxLetter, boxNumber].forEach(b => {
+                        b.style.borderColor = color; 
+                        b.style.backgroundColor = color + '1a';
+                        const badge = b.querySelector('.match-badge');
+                        badge.style.backgroundColor = color; 
+                        badge.style.color = '#fff';
+                    });
+
+                    // Draw Line: From Number (left) to Letter (right) connecting inner edges
+                    const rectLetter = boxLetter.getBoundingClientRect();
+                    const rectNumber = boxNumber.getBoundingClientRect();
+
+                    // In RTL: Letter on RIGHT, Number on LEFT. Draw from inner edge of right-item to inner edge of left-item.
+                    const isEnglishMatchLayout = currentSubjectKey && (currentSubjectKey.includes('nursing') || currentSubjectKey.includes('english'));
+                    let x1, x2;
+                    if (isEnglishMatchLayout) {
+                        x1 = rectLetter.right - cRect.left;
+                        x2 = rectNumber.left - cRect.left;
+                    } else {
+                        x1 = rectLetter.left - cRect.left;
+                        x2 = rectNumber.right - cRect.left;
+                    }
+                    const y1 = rectLetter.top + (rectLetter.height / 2) - cRect.top;
+                    const y2 = rectNumber.top + (rectNumber.height / 2) - cRect.top;
+
+                    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    line.setAttribute('x1', x1); line.setAttribute('y1', y1);
+                    line.setAttribute('x2', x2); line.setAttribute('y2', y2);
+                    line.setAttribute('stroke', color);
+                    line.classList.add('match-line');
+                    svg.appendChild(line);
+                    
+                    colorIdx++;
+                }
+            }
+        };
+
+        let examBank = [];
+        let selectedQuestions = [];
+        let currentSubjectKey = "";
+        let currentSubjectTitle = "";
+        let timerInterval;
+        const EXAM_DURATION = 20 * 60; 
+        const TOTAL_QUESTIONS = 40;
+        const TOTAL_SCORE = 50;
+        
+        let examState = {
+            subjectKey: "", subjectTitle: "", inProgress: false, studentName: "",
+            endTime: 0, questions: [], answers: {} 
+        };
+
+        function handleGlobalBack() {
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                window.location.href = 'index.html';
+            }
+        }
+
+        window.addEventListener('load', function() {
+            if (!document.referrer || document.referrer === '') {
+                window.history.pushState({ noBack: true }, '', window.location.href);
+            }
+        });
+
+        window.addEventListener('popstate', function() {
+            if ((!document.referrer || document.referrer === '') && window.history.length === 1) {
+                window.history.pushState({ noBack: true }, '', window.location.href);
+            }
+        });
+
+        window.onload = function() {
+            document.getElementById('loader').style.display = 'flex';
+            const urlParams = new URLSearchParams(window.location.search);
+            currentSubjectKey = urlParams.get('subject'); 
+            const requestedUnit = urlParams.get('unit'); // سحب رقم الوحدة من الرابط لو موجود
+
+            if (!currentSubjectKey) {
+                alert("خطأ: لم يتم تحديد مادة للامتحان!");
+                window.location.href = 'index.html'; return;
+            }
+
+            // Security: Validate subject parameter to prevent XSS via script injection
+            const subjectValidationRegex = /^[a-zA-Z0-9_/]+$/;
+            if (!subjectValidationRegex.test(currentSubjectKey)) {
+                window.location.href = '404.html';
+                return;
+            }
+
+            const script = document.createElement('script');
+            script.src = `data/${currentSubjectKey}.js`;
+            script.onload = function() {
+                const dataObj = window.examData || window.revisionData; 
+                if (dataObj && dataObj.chapters) {
+                    currentSubjectTitle = dataObj.pageTitle.replace('المراجعات والأنشطة |', 'امتحان ').replace('المراجعة الذكية - ', 'امتحان ');
+                    document.getElementById('examTitle').innerText = currentSubjectTitle;
+                    
+                    // ملء قائمة اختيار الوحدات
+                    let scopeSelectHtml = `<option value="all">امتحان شامل (المنهج كامل)</option>`;
+                    if(dataObj.chaptersTitles) {
+                        for(let key in dataObj.chaptersTitles) {
+                            scopeSelectHtml += `<option value="${key}">${dataObj.chaptersTitles[key]}</option>`;
+                        }
+                    }
+                    document.getElementById('examScope').innerHTML = scopeSelectHtml;
+                    
+                    // لو جاي من صفحة الشرح بوحدة معينة، هنحددها تلقائي
+                    if(requestedUnit) {
+                        document.getElementById('examScope').value = requestedUnit;
+                    }
+                    
+                    // استخراج الأسئلة مع حفظ رقم الوحدة
+                    dataObj.chapters.forEach((ch, index) => {
+                        if(ch) {
+                            Object.keys(ch).forEach(key => {
+                                if (Array.isArray(ch[key])) {
+                                    ch[key].forEach(q => {
+                                        // Force type assignment if not explicitly present
+                                        if (key.includes('match') || key === 'matching') {
+                                            q.type = 'matching';
+                                            examBank.push({...q, type: 'matching', chapterIndex: index});
+                                        } 
+                                        // Also ensure other types are pushed correctly
+                                        else if (key === 'mcq' || key.includes('mcq')) {
+                                            q.type = 'mcq';
+                                            examBank.push({...q, type: 'mcq', chapterIndex: index});
+                                        } else if (key === 'tf' || key.includes('tf')) {
+                                            q.type = 'tf';
+                                            examBank.push({...q, type: 'tf', chapterIndex: index});
+                                        } else if (key === 'text' || key.includes('text') || key === 'complete') {
+                                            q.type = 'text';
+                                            examBank.push({...q, type: 'text', chapterIndex: index});
+                                        } else {
+                                            // For any other dynamic types added by CMS V10
+                                            if(!q.type) q.type = key;
+                                            examBank.push({...q, type: q.type || key, chapterIndex: index});
+                                        }
+                                    });
+                                }
+                            });
+                        }
+                    });
+
+                    let sessionRestored = checkSavedSession();
+                    if (!sessionRestored) { document.getElementById('loader').style.display = 'none'; }
+                }
+            };
+            document.head.appendChild(script);
+        };
+
+        function checkSavedSession() {
+            const savedState = sessionStorage.getItem('examState');
+            if(savedState) {
+                let parsedState = JSON.parse(savedState);
+                let now = Date.now();
+                if(parsedState.inProgress && parsedState.endTime > now) {
+                    if(parsedState.subjectKey === currentSubjectKey) {
+                        examState = parsedState;
+                        document.getElementById('studentName').value = examState.studentName;
+                        selectedQuestions = examState.questions;
+                        
+                        document.getElementById('introScreen').classList.remove('active');
+                        document.getElementById('examScreen').classList.add('active');
+                        document.getElementById('examSubjectTitle').innerText = examState.subjectTitle;
+                        
+                        renderQuestions(); startTimer();
+                        document.getElementById('loader').style.display = 'none';
+                        return true;
+                    } else {
+                        document.getElementById('conflictSubjectName').innerText = parsedState.subjectTitle;
+                        document.getElementById('sessionConflictModal').classList.add('active');
+                        document.getElementById('loader').style.display = 'none';
+                        return true; 
+                    }
+                } else if (parsedState.inProgress && parsedState.endTime <= now) {
+                    sessionStorage.removeItem('examState');
+                }
+            }
+            return false;
+        }
+
+        function returnToOldExam() {
+            const savedState = JSON.parse(sessionStorage.getItem('examState'));
+            window.location.href = `exam.html?subject=${savedState.subjectKey}`;
+        }
+        function cancelOldAndStartNew() {
+            sessionStorage.removeItem('examState');
+            document.getElementById('sessionConflictModal').classList.remove('active');
+            document.getElementById('introScreen').classList.add('active');
+        }
+
+        function initExam() {
+            let name = document.getElementById('studentName').value.trim();
+            if(name.length < 3) { alert("أدخل اسمك الثلاثي لإصدار الشهادة!"); return; }
+            
+            let scope = document.getElementById('examScope').value;
+            let filteredBank = examBank;
+            let finalExamTitle = currentSubjectTitle;
+
+            // فلترة الأسئلة لو اختار وحدة معينة
+            if(scope !== 'all') {
+                filteredBank = examBank.filter(q => q.chapterIndex == parseInt(scope));
+                let scopeName = document.querySelector(`#examScope option[value="${scope}"]`).innerText;
+                finalExamTitle = currentSubjectTitle + " - " + scopeName;
+                if(filteredBank.length === 0) { alert("عفواً، لا توجد أسئلة كافية لهذه الوحدة حالياً."); return; }
+            }
+
+            examState.subjectKey = currentSubjectKey;
+            examState.subjectTitle = finalExamTitle;
+            examState.studentName = name;
+            examState.endTime = Date.now() + (EXAM_DURATION * 1000); 
+            examState.answers = {};
+            examState.inProgress = true;
+            
+            let shuffledBank = filteredBank.sort(() => 0.5 - Math.random());
+            selectedQuestions = shuffledBank.slice(0, Math.min(TOTAL_QUESTIONS, filteredBank.length));
+            
+            selectedQuestions.forEach(q => { q.points = (q.type === 'text') ? 2 : 1; });
+            examState.questions = selectedQuestions;
+
+            document.getElementById('introScreen').classList.remove('active');
+            document.getElementById('examScreen').classList.add('active');
+            document.getElementById('examSubjectTitle').innerText = finalExamTitle;
+
+            renderQuestions(); startTimer();
+            sessionStorage.setItem('examState', JSON.stringify(examState));
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            const isEnglishLayout = currentSubjectKey && (currentSubjectKey.includes('nursing') || currentSubjectKey.includes('english'));
+            let html = '';
+            selectedQuestions.forEach((q, index) => {
+                let savedAnswer = examState.answers[`q_${index}`] || '';
+                let isSkipped = examState.answers[`skip_${index}`] === true;
+                let skipClass = isSkipped ? 'skipped' : '';
+                
+                let inputHtml = '';
+                const optionGridStyle = isEnglishLayout ? 'direction: ltr; text-align: left; font-family: Poppins, sans-serif;' : '';
+                if(q.type === 'tf') {
+                    inputHtml = `<div class="options-grid" style="grid-template-columns: 1fr 1fr; ${optionGridStyle}">
+                            <label class="option-lbl"><input type="radio" name="q_${index}" value="true" ${savedAnswer==='true'?'checked':''} onchange="saveAnswer(${index}, this.value)"> صح</label>
+                            <label class="option-lbl"><input type="radio" name="q_${index}" value="false" ${savedAnswer==='false'?'checked':''} onchange="saveAnswer(${index}, this.value)"> خطأ</label>
+                        </div>`;
+                } else if (q.type === 'mcq') {
+                    let options = q.options || []; 
+                    inputHtml = `<div class="options-grid" style="${optionGridStyle}">`;
+                    options.forEach(opt => {
+                        let cleanOpt = opt.replace(/^[أبجده]\.\s*/, '');
+                        inputHtml += `<label class="option-lbl"><input type="radio" name="q_${index}" value="${cleanOpt}" ${savedAnswer===cleanOpt?'checked':''} onchange="saveAnswer(${index}, this.value)"> ${cleanOpt}</label>`;
+                    });
+                    inputHtml += `</div>`;
+                } else if (q.type === 'matching') {
+                    // Utility function to shuffle array (place outside the loop if needed)
+                    const shuffleArray = array => [...array].sort(() => Math.random() - 0.5);
+
+                    const isEnglish = isEnglishLayout || /[a-zA-Z]/.test(q.q || q.q_ar || q.q_eng || "");
+                    const dir = isEnglish ? 'ltr' : 'rtl';
+                    const uniqueId = 'exam_match_' + index;
+
+                    // Shuffle columns to ensure randomized layout
+                    const shuffledColA = shuffleArray(q.colA || []);
+                    const shuffledColB = shuffleArray(q.colB || []);
+
+                    let colA_HTML = '';
+                    shuffledColA.forEach(item => {
+                        // colA contains Letters (Right side visually) -> MUST HAVE 'right-item'
+                        colA_HTML += `<div class="match-box right-item" data-id="${item.id}" onclick="handleMatchClick(this)"><div class="match-badge">${item.id}</div> <span>${item.text}</span></div>`;
+                    });
+
+                    let colB_HTML = '';
+                    shuffledColB.forEach(item => {
+                        // colB contains Numbers (Left side visually) -> MUST HAVE 'left-item'
+                        colB_HTML += `<div class="match-box left-item" data-id="${item.id}" onclick="handleMatchClick(this)"><div class="match-badge">${item.id}</div> <span>${item.text}</span></div>`;
+                    });
+
+                    const leftSideHTML = isEnglish ? colA_HTML : colB_HTML;
+                    const rightSideHTML = isEnglish ? colB_HTML : colA_HTML;
+                    const matchQuestionText = isEnglish ? (q.q || q.q_eng || '') : (q.q_ar || q.q_eng || '');
+
+                    inputHtml = `
+                    <div class="match-exam-wrapper" dir="${dir}">
+                        <h4 style="color: var(--primary); font-weight: bold; margin-bottom: 5px; font-size: 1.1rem; text-align: ${isEnglish ? 'left' : 'right'};">${index + 1}. ${matchQuestionText}</h4>
+                        ${isEnglish && q.q_ar ? `<div class="ar-text" style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 15px; text-align: right;">${q.q_ar}</div>` : ''}
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 15px;">${isEnglish ? '(اضغط على الحرف من اليسار ثم اضغط على الرقم المقابل من اليمين لتوصيلهما. لحذف إجابة، اضغط على الحرف مرة أخرى).' : '(اضغط على الحرف من اليمين ثم اضغط على الرقم المقابل من اليسار لتوصيلهما. لحذف إجابة، اضغط على الحرف مرة أخرى).'}</p>
+                        
+                        <div class="match-container" id="${uniqueId}">
+                            <svg class="match-svg-layer"></svg>
+                            <div class="match-col">${leftSideHTML}</div>
+                            <div class="match-col">${rightSideHTML}</div>
+                            <input type="hidden" id="input_${uniqueId}" name="q_${index}" value="{}">
+                        </div>
+                    </div>`;
+                } else {
+                    inputHtml = `<textarea class="text-answer" name="q_${index}" oninput="saveAnswer(${index}, this.value)" placeholder="اكتب إجابتك هنا...">${savedAnswer}</textarea>`;
+                }
+
+                const englishQuestion = q.q || q.q_eng || '';
+                const arabicTranslation = q.q_ar || '';
+                let questionText = isEnglishLayout ? `<div class="eng-text-q">${englishQuestion}</div>${arabicTranslation ? `<div class="ar-text" style="color: var(--text-muted); font-size: 0.95rem; margin-top: 5px;">${arabicTranslation}</div>` : ''}` : `<div class="ar-text">${arabicTranslation}</div>`;
+
+                html += `
+                <div class="question-card ${skipClass}" id="card_${index}" data-q-type="${q.type}">
+                    <div class="q-header"><span class="q-num">سؤال ${index + 1}</span><span class="q-points">${q.points} ${q.points === 1 ? 'درجة' : 'درجتان'}</span></div>
+                    <div class="q-text">${questionText}</div>
+                    ${inputHtml}
+                    <button type="button" class="btn-skip" onclick="skipQuestion(${index})"><i class="fas fa-question-circle"></i> لا أعلم</button>
+                </div>`;
+            });
+            container.innerHTML = html;
+            // Initialize matching state for all matching questions
+            selectedQuestions.forEach((q, index) => {
+                if(q.type === 'matching') {
+                    const uniqueId = 'exam_match_' + index;
+                    if(!window.examMatchingState[uniqueId]) {
+                        window.examMatchingState[uniqueId] = { links: {}, activeRight: null, colors: ['#0056b3', '#00a8cc', '#28a745', '#6610f2', '#ff9800', '#e91e63'] };
+                    }
+                }
+            });
+        }
+
+
+
+        function saveAnswer(index, val) {
+            examState.answers[`q_${index}`] = val;
+            examState.answers[`skip_${index}`] = false; 
+            document.getElementById(`card_${index}`).classList.remove('skipped', 'unanswered');
+            sessionStorage.setItem('examState', JSON.stringify(examState));
+        }
+
+        function skipQuestion(index) {
+            examState.answers[`skip_${index}`] = true;
+            document.getElementById(`card_${index}`).classList.add('skipped');
+            document.getElementById(`card_${index}`).classList.remove('unanswered');
+            sessionStorage.setItem('examState', JSON.stringify(examState));
+        }
+
+        function handleProphetModal() { document.getElementById('prophetModal').classList.add('active'); }
+        function closeProphetModal() { document.getElementById('prophetModal').classList.remove('active'); document.querySelector('input[name="prophet"][value="true"]').checked = true; }
+        function closeValidationModal() { document.getElementById('validationModal').classList.remove('active'); }
+        function goStudy() { window.history.back(); }
+
+        function startTimer() {
+            const timeText = document.getElementById('timeText');
+            const timerBox = document.getElementById('timerDisplay');
+            const progressFill = document.getElementById('progressFill');
+
+            timerInterval = setInterval(() => {
+                let now = Date.now();
+                let remaining = Math.max(0, Math.floor((examState.endTime - now) / 1000));
+                
+                let m = Math.floor(remaining / 60); let s = remaining % 60;
+                timeText.innerText = `${m < 10 ? '0'+m : m}:${s < 10 ? '0'+s : s}`;
+                
+                let percentage = ((EXAM_DURATION - remaining) / EXAM_DURATION) * 100;
+                progressFill.style.width = percentage + '%';
+
+                if(remaining <= 300 && remaining > 0) { timerBox.classList.remove('safe'); progressFill.style.background = 'var(--danger)'; }
+                if(remaining <= 0) { clearInterval(timerInterval); processGrading(); }
+            }, 1000);
+        }
+
+        function validateAndSubmit() {
+            let allAnswered = true; let firstUnanswered = null;
+            selectedQuestions.forEach((q, i) => {
+                if(examState.answers[`skip_${i}`] === true) return;
+                let answered = false;
+                if(q.type === 'tf' || q.type === 'mcq') { 
+                    if(document.querySelector(`input[name="q_${i}"]:checked`)) answered = true; 
+                } 
+                else if(q.type === 'matching') { 
+                    // Check if any connections were made in matching question
+                    const uniqueId = 'exam_match_' + i;
+                    const state = window.examMatchingState[uniqueId];
+                    if(state && Object.keys(state.links).length > 0) {
+                        answered = true;
+                    }
+                }
+                else { 
+                    if(document.querySelector(`textarea[name="q_${i}"]`).value.trim() !== '') answered = true; 
+                }
+
+                if(!answered) {
+                    allAnswered = false; document.getElementById(`card_${i}`).classList.add('unanswered');
+                    if(!firstUnanswered) firstUnanswered = document.getElementById(`card_${i}`);
+                }
+            });
+            if(!allAnswered) { document.getElementById('validationModal').classList.add('active'); firstUnanswered.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+            
+            // Before grading, sync matching state to hidden inputs
+            selectedQuestions.forEach((q, i) => {
+                if(q.type === 'matching') {
+                    const uniqueId = 'exam_match_' + i;
+                    const state = window.examMatchingState[uniqueId];
+                    if(state) {
+                        const hiddenInput = document.getElementById('input_' + uniqueId);
+                        if(hiddenInput) {
+                            hiddenInput.value = JSON.stringify(state.links);
+                        }
+                    }
+                }
+            });
+            
+            processGrading();
+        }
+
+        function normalizeText(text) {
+            if(!text) return "";
+            return text.replace(/[\u064B-\u065F\u0670\u0651]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim();
+        }
+
+        function processGrading() {
+            clearInterval(timerInterval); document.getElementById('loader').style.display = 'flex';
+            let rawScore = 0; let maxRawScore = 0; let htmlReview = '';
+
+            selectedQuestions.forEach((q, i) => {
+                maxRawScore += q.points;
+                let isCorrect = false;
+                let studentAns = examState.answers[`q_${i}`] || '';
+                let isSkipped = examState.answers[`skip_${i}`];
+                let modelAnswerForDisplay = (q.a_eng ? q.a_eng + " / " : "") + (q.a_ar || "");
+                let correctAnswerText = q.a_ar || "";
+
+                if(isSkipped) {
+                    let ansToDisplay = (q.type === 'tf') ? (q.isCorrect ? 'صح' : 'خطأ') : modelAnswerForDisplay;
+                    htmlReview += buildReviewCard(i, q, "لا أعلم (متروك)", ansToDisplay, false, 0); return;
+                }
+
+                let normStd = normalizeText(studentAns);
+                if(q.type === 'tf') {
+                    let correctStr = q.isCorrect ? 'true' : 'false';
+                    if(studentAns === correctStr) { isCorrect = true; rawScore += q.points; }
+                    studentAns = studentAns === 'true' ? 'صح' : (studentAns === 'false' ? 'خطأ' : 'فارغ');
+                    htmlReview += buildReviewCard(i, q, studentAns, q.isCorrect ? 'صح' : 'خطأ', isCorrect, isCorrect ? q.points : 0);
+                } else if (q.type === 'mcq') {
+                    let cleanModelAnswer = correctAnswerText.replace(/^[أبجده]\.\s*/, '').trim();
+                    if(normalizeText(studentAns) === normalizeText(cleanModelAnswer)) { isCorrect = true; rawScore += q.points; }
+                    htmlReview += buildReviewCard(i, q, studentAns, cleanModelAnswer, isCorrect, isCorrect ? q.points : 0);
+                } else if (q.type === 'matching') {
+                    // Grade matching question - parse JSON from hidden input
+                    let userConnections = {};
+                    const hiddenInput = document.querySelector(`input[name="q_${i}"]`);
+                    if(hiddenInput) {
+                        try {
+                            userConnections = JSON.parse(hiddenInput.value || "{}");
+                        } catch(e) {
+                            userConnections = {};
+                        }
+                    }
+                    let correctConnections = q.answers || q.answer || {};
+                    let questionScore = 0;
+                    let totalPairs = Object.keys(correctConnections).length;
+                    let correctCount = 0;
+                    for (let key in userConnections) {
+                        if (userConnections[key] === correctConnections[key]) {
+                            correctCount++;
+                        }
+                    }
+                    // All or nothing: 1 point if all pairs are correct
+                    if(correctCount === totalPairs) {
+                        questionScore = 1;
+                        isCorrect = true;
+                        rawScore += q.points;
+                    }
+                    let userAnswersStr = Object.keys(userConnections).length > 0 ? `${correctCount} من ${totalPairs} اتصالات صحيحة` : 'لم تتم أي اتصالات';
+                    let correctAnswersStr = `${totalPairs} اتصالات صحيحة`;
+                    htmlReview += buildReviewCard(i, q, userAnswersStr, correctAnswersStr, isCorrect, isCorrect ? q.points : 0);
+                } else {
+                    let normAnsAr = normalizeText(q.a_ar || ""); let normAnsEng = normalizeText(q.a_eng || ""); 
+                    if(normStd.length > 0 && (normAnsAr.includes(normStd) || normStd.includes(normAnsAr) || normAnsEng.includes(normStd) || normStd === 'ث' || normStd === 'ش')) {
+                        isCorrect = true; rawScore += q.points; 
+                    }
+                    htmlReview += buildReviewCard(i, q, studentAns, modelAnswerForDisplay, isCorrect, isCorrect ? q.points : 0);
+                }
+            });
+
+            let finalScore = Math.round((rawScore / maxRawScore) * TOTAL_SCORE); if (isNaN(finalScore)) finalScore = 0;
+            sessionStorage.removeItem('examState'); examState.inProgress = false;
+            setTimeout(() => { showResults(finalScore, htmlReview); }, 1500);
+        }
+
+        function buildReviewCard(index, q, studentAns, correctAns, isCorrect, earnedPoints) {
+            let status = isCorrect ? 'correct' : 'wrong';
+            let icon = isCorrect ? '<i class="fas fa-check" style="color:var(--success);"></i>' : '<i class="fas fa-times" style="color:var(--danger);"></i>';
+            const reviewEnglishQuestion = q.q || q.q_eng || '';
+            const reviewArabicTranslation = q.q_ar || '';
+            let questionText = (currentSubjectKey && (currentSubjectKey.includes('nursing') || currentSubjectKey.includes('english'))) ? `<div class="eng-text-q" style="font-size:1.1rem;">${reviewEnglishQuestion}</div>${reviewArabicTranslation ? `<div class="ar-text" style="color:var(--text-muted); font-size:0.95rem; margin-top:5px;">(الترجمة: ${reviewArabicTranslation})</div>` : ''}` : reviewArabicTranslation;
+            return `<div class="review-card ${status}"><div style="font-weight:700; margin-bottom:10px; color:var(--dark);">${index + 1}. ${questionText} <span style="float:left; font-size:0.85rem; background:#ddd; padding:2px 8px; border-radius:5px;">${earnedPoints}/${q.points} نقطة</span></div><div>إجابتك: <strong style="font-family:'Poppins', 'Cairo';">${studentAns}</strong> ${icon}</div>${!isCorrect ? `<div class="model-answer">الإجابة الصحيحة: <span style="font-family:'Poppins', 'Cairo';">${correctAns}</span><br><span style="font-size:0.85rem; color:#555;">الشرح: ${q.exp || 'لا يوجد شرح إضافي'}</span></div>` : ''}</div>`;
+        }
+
+        function showResults(score, htmlReview) {
+            document.getElementById('examScreen').classList.remove('active'); document.getElementById('resultScreen').classList.add('active'); document.getElementById('loader').style.display = 'none'; window.scrollTo(0,0);
+            document.getElementById('scoreCircle').innerText = `${score}/${TOTAL_SCORE}`; document.getElementById('reviewContainer').innerHTML = htmlReview;
+            const msgEl = document.getElementById('resultMessage'); const textEl = document.getElementById('scoreText'); const certBtn = document.getElementById('certBtn');
+            if(score >= 45) { msgEl.innerText = "تفوّق مبهر! 🏆"; msgEl.style.color = "var(--success)"; textEl.innerText = "لقد قفلت الامتحان بامتياز، أداء أسطوري."; document.getElementById('scoreCircle').style.borderColor = "var(--success)"; certBtn.style.display = 'block'; setupCertificate(score);
+            } else if (score >= 25) { msgEl.innerText = "جيد جداً! 👍"; msgEl.style.color = "var(--primary)"; textEl.innerText = "أداؤك جيد، راجع أخطاءك لتكون من الأوائل."; document.getElementById('scoreCircle').style.borderColor = "var(--primary)"; certBtn.style.display = 'block'; setupCertificate(score);
+            } else { msgEl.innerText = "تحتاج لمزيد من التركيز 😔"; msgEl.style.color = "var(--danger)"; textEl.innerText = "لا تستسلم، راجع أخطاءك وحاول مرة أخرى."; document.getElementById('scoreCircle').style.borderColor = "var(--danger)"; }
+        }
+
+        function setupCertificate(score) {
+            document.getElementById('certStudentName').innerText = examState.studentName;
+            document.getElementById('certSubject').innerText = examState.subjectTitle;
+            document.getElementById('certScore').innerText = `${score}/${TOTAL_SCORE}`;
+            document.getElementById('certDate').innerText = `${new Date().getDate()}/${new Date().getMonth()+1}/${new Date().getFullYear()}`;
+        }
+
+        window.drawMatchLines = function(btn, containerId, answersStr) {
+            const container = document.getElementById(containerId);
+            if(!container) return;
+            const svg = container.querySelector('.match-svg-layer');
+            svg.innerHTML = '';
+            const answers = JSON.parse(decodeURIComponent(answersStr));
+            const colors = ['#0056b3', '#00a8cc', '#28a745', '#6610f2'];
+            let colorIdx = 0;
+            const cRect = container.getBoundingClientRect();
+
+            for (const [qId, aId] of Object.entries(answers)) {
+                const boxQ = container.querySelector(`.question-item[data-id="${qId}"]`);
+                const boxA = container.querySelector(`.answer-item[data-id="${aId}"]`);
+                
+                if(boxQ && boxA) {
+                    const color = colors[colorIdx % colors.length];
+                    boxQ.style.borderColor = color; boxA.style.borderColor = color;
+                    boxQ.style.backgroundColor = color + '1a'; boxA.style.backgroundColor = color + '1a';
+                    boxQ.querySelector('.match-badge').style.backgroundColor = color; boxQ.querySelector('.match-badge').style.color = '#fff';
+                    boxA.querySelector('.match-badge').style.backgroundColor = color; boxA.querySelector('.match-badge').style.color = '#fff';
+                    
+                    const rectQ = boxQ.getBoundingClientRect();
+                    const rectA = boxA.getBoundingClientRect();
+                    
+                    const isQLeft = rectQ.left < rectA.left;
+                    
+                    let startX, startY, endX, endY;
+                    if (isQLeft) {
+                        // Question is on the left, draw from its right edge to answer's left edge
+                        startX = rectQ.right - cRect.left;
+                        endX = rectA.left - cRect.left;
+                    } else {
+                        // Question is on the right, draw from its left edge to answer's right edge
+                        startX = rectQ.left - cRect.left;
+                        endX = rectA.right - cRect.left;
+                    }
+                    
+                    startY = rectQ.top + (rectQ.height / 2) - cRect.top;
+                    endY = rectA.top + (rectA.height / 2) - cRect.top;
+
+                    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    line.setAttribute('x1', startX); line.setAttribute('y1', startY);
+                    line.setAttribute('x2', endX); line.setAttribute('y2', endY);
+                    line.setAttribute('stroke', color);
+                    line.classList.add('match-line');
+                    
+                    line.style.animationDelay = `${colorIdx * 1.0}s`;
+                    svg.appendChild(line);
+                    
+                    colorIdx++;
+                }
+            }
+            btn.style.display = 'none';
+            container.parentElement.querySelector('.match-exp').style.display = 'block';
+        };
+
+        function downloadCertificate() {
+            const wrapper = document.getElementById('certWrapper'); const element = document.getElementById('certificateElement');
+            wrapper.style.display = 'block';
+            const opt = { margin: 0, filename: `شهادة_منهجي_${examState.studentName}.pdf`, image: { type: 'jpeg', quality: 1 }, html2canvas: { scale: 2, useCORS: true }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' } };
+            html2pdf().set(opt).from(element).save().then(() => { wrapper.style.display = 'none'; });
+        }
+
+        function retryExam() { sessionStorage.removeItem('examState'); location.reload(); }
+    </script>
+</body>
+</html>
+
